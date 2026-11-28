@@ -1,177 +1,81 @@
-# Dataset Card — Coffee Quality Database
+# Dataset Card: Coffee Quality Database (CQI)
 
-## 1. Dataset Overview
+## 1. Overview
 
 | Item | Description |
 |---|---|
-| Dataset Name | Coffee Quality Database from CQI |
-| Dataset Creator | Diego Volpatto |
-| Original Data Source | Coffee Quality Institute (CQI) |
-| Hosting Platform | Kaggle |
-| Original Collection Date | January 2018 |
-| File Format | CSV (Comma-Separated Values) |
-| Main Dataset | `merged_data_cleaned.csv` |
-| Number of Records | 1,339 |
-| Number of Columns | 44 |
-| File Size | 619,413 bytes (approximately 605 KB) |
-| Licence | Database Contents License (DbCL) v1.0 |
-| Licence Provider | Open Data Commons |
+| Name | Coffee Quality Database from CQI |
+| Creator | Diego Volpatto, from data collected by the Coffee Quality Institute (CQI) |
+| Source | https://www.kaggle.com/datasets/volpatto/coffee-quality-database-from-cqi |
+| Licence | Database Contents License (DbCL) v1.0, https://opendatacommons.org/licenses/dbcl/1-0/ |
+| Original collection | January 2018 |
+| Date downloaded | 28 November 2026 |
+| Format | CSV, UTF-8, text fields quoted |
+| Main file | `merged_data_cleaned.csv`: 1,339 records, 44 columns, about 599 KB |
+| One record is | One graded coffee sample (lot): origin, producer, processing, the ten cupping scores and their total, bean quality, and who certified the grade and when |
 
-**Dataset Source:**  
-https://www.kaggle.com/datasets/volpatto/coffee-quality-database-from-cqi
+Other files kept in `data/raw/`: `arabica_data_cleaned.csv` (1,311 records) and `robusta_data_cleaned.csv` (28 records).
 
-**Licence Reference:**  
-https://opendatacommons.org/licenses/dbcl/1-0/
+The merged file has 1,311 Arabica and 28 Robusta records from 36 countries, graded between 9 April 2010 and 19 January 2018. Total scores run from 59.83 to 90.58. It is the base for the Coffee Lot Quality and Grading Tracker (Phase I).
 
-The Database Contents License (DbCL) v1.0 grants rights over the contents, subject to its conditions. Section 2.2 requires compliance with the Open Database License (ODbL).
+## 2. Privacy
 
-## 2. Dataset Description
+`Owner`, `Owner.1` and `Producer` contain real personal names (115 owner rows and 160 producer rows have non-ASCII names). In the raw files these three columns are replaced by codes (`OWN-0001`, `PRD-0001`). Same name, same code. No other cell was changed. The name-to-code key is not stored. `Farm.Name`, `Mill` and `Company` are business names and were kept. `Certification.Address` and `Certification.Contact` were already hashed in the source.
 
-The Coffee Quality Database contains information about coffee samples collected from the Coffee Quality Institute (CQI).
+## 3. Data quality (counts only, nothing fixed)
 
-The dataset provides information about coffee origins, producers, farms, processing methods, physical characteristics, and sensory quality assessments.
+**Duplicates:** 0 identical rows; 4 near-duplicates (same owner, farm, lot number, mill, date and total). `Owner.1` repeats `Owner` and `In.Country.Partner` repeats `Certification.Body`.
 
-It includes information about coffee species, particularly Arabica and Robusta, together with quality evaluation results.
+**Missing values** (blank, "NA" or "None"): 19 columns, 4,044 cells.
 
-Each row represents an individual coffee sample or lot and its associated information and quality assessment.
+| Column | Missing | Column | Missing |
+|---|---|---|---|
+| Lot.Number | 1,063 | Variety | 226 |
+| Farm.Name | 359 | Company | 209 |
+| Mill | 318 | Processing.Method | 170 |
+| Color | 270 | ICO.Number | 159 |
+| Producer | 232 | Region | 59 |
+| altitude_low / high / mean_meters | 230 each | Harvest.Year | 47 |
+| Altitude | 226 | Owner, Owner.1 | 7 each |
+| Quakers | 1 | Country.of.Origin | 1 |
 
-The dataset will be used as the foundation for developing the Coffee Lot Quality and Grading Tracker database.
+**Placeholders stored as text:** "NA" in the three altitude columns (230 each) and Quakers (1); "None" in Color (52) and ICO.Number (2); "-" in Producer (3), Farm.Name (2) and ICO.Number (9). Moisture is 0 in 264 records.
 
-## 3. Dataset Files
+**Numbers and dates stored as text**
+- `Grading.Date` and `Expiration`: all 1,339 are text like "April 4th, 2015".
+- `Bag.Weight`: 56 different spellings; 1,198 in kg, 116 in lbs, 27 with no unit.
+- `Altitude`: 438 of 1,113 values are not a plain number or range; 182 records are in feet.
+- `Harvest.Year`: 164 of 1,292 values are not a 4-digit year (37 formats, 2 junk values "TEST" and "mmm").
+- `Quakers` and the altitude columns are text only because of the "NA" values.
 
-The downloaded dataset contains three CSV files:
+**Inconsistent labels**
+- 24 producers appear under more than one spelling.
+- The United States has 3 labels (87 records); 1 country name is damaged ("Cote d?Ivoire").
+- Color: Green 870, Bluish-Green 114, Blue-Green 85.
+- 6 region names exist in more than one country; 5 of 26 certification bodies have more than one address.
+- 27 text cells have leading or trailing spaces.
 
-| Filename | Number of Records | Description |
-|---|---:|---|
-| `merged_data_cleaned.csv` | 1,339 | Combined dataset containing Arabica and Robusta records |
-| `arabica_data_cleaned.csv` | 1,311 | Dataset containing Arabica coffee records |
-| `robusta_data_cleaned.csv` | 28 | Dataset containing Robusta coffee records |
+**Range problems**
+- Total points differ from the sum of the ten scores by more than 0.02 in 46 records (more than 0.05 in 2). One record has a total of 0 and two have a score of 0.
+- `altitude_mean_meters` is above 5,000 m in 4 records (maximum 190,164).
+- `Number.of.Bags` is 0 in 1 record.
 
-### Selected Main Dataset
+**Robusta (28 records):** many empty fields (Lot.Number 22, Variety 25, Processing.Method 18). The separate Robusta file names five score columns differently from the Arabica file (Fragrance/Aroma, Salt/Acid, Bitter/Sweet, Mouthfeel, Uniform.Cup), so check how the merged file lines them up.
 
-The main dataset selected for Phase II is:
+Counts can be repeated with `scripts/profile_quality.py`. The merged file here was built by stacking the Arabica and Robusta files, so a few counts differ by a handful of cells from the Kaggle copy (for example Mill 315 vs 318).
 
-`merged_data_cleaned.csv`
+## 4. Columns
 
-This file was selected because it contains both Arabica and Robusta coffee records, providing a combined dataset for data-quality assessment, entity identification, normalization, and logical database design.
-
-The other two CSV files are retained as supporting source files.
-
-## 4. Data Quality Assessment
-
-An initial inspection was performed on `merged_data_cleaned.csv` to understand its structure and identify potential data-quality problems before normalization.
-
-The inspection produced the following results:
-
-| Data Quality Indicator | Result |
-|---|---:|
-| Total Records | 1,339 |
-| Total Columns | 44 |
-| Completely Duplicated Rows | 0 |
-| Columns Containing Missing Values | 19 |
-| Total Missing Cells | 4,044 |
-
-### 4.1 Missing Values
-
-The following missing values were identified:
-
-| Column Name | Missing Records |
-|---|---:|
-| Lot.Number | 1,063 |
-| Farm.Name | 359 |
-| Mill | 318 |
-| Color | 270 |
-| Producer | 232 |
-| altitude_mean_meters | 230 |
-| altitude_high_meters | 230 |
-| altitude_low_meters | 230 |
-| Altitude | 226 |
-| Variety | 226 |
-| Company | 209 |
-| Processing.Method | 170 |
-| ICO.Number | 159 |
-| Region | 59 |
-| Harvest.Year | 47 |
-| Owner | 7 |
-| Owner.1 | 7 |
-| Quakers | 1 |
-| Country.of.Origin | 1 |
-| **Total** | **4,044** |
-
-These missing values will be considered during the data-cleaning and normalization stages.
-
-### 4.2 Duplicate Records
-
-The initial inspection identified zero completely duplicated rows across all 44 columns.
-
-This means that no two records were identical across every column. However, further investigation may still be required to identify duplicate coffee samples or repeated identifiers.
-
-### 4.3 Inconsistent Data Formats
-
-Several fields require additional inspection because their values may use different formats or conventions.
-
-| Column | Observation |
+| Group | Fields |
 |---|---|
-| Altitude | Values include different measurement units, including metres and feet. |
-| Harvest.Year | Values include different representations, such as years and year ranges. |
-| Bag.Weight | Values use different measurement units, including kg and lbs. |
-| Grading.Date | Date values are stored as text. |
-| Expiration | Date values are stored as text. |
-| Region | Some values may use different spellings or naming conventions. |
-| Color | Values include Green, Bluish-Green, and Blue-Green. |
+| Lot | Species, Lot.Number, ICO.Number, Number.of.Bags, Bag.Weight, Harvest.Year, Variety, Processing.Method |
+| Origin | Country.of.Origin, Region, Farm.Name, Altitude, altitude_low / high / mean_meters, unit_of_measurement |
+| Parties | Owner, Owner.1, Producer, Mill, Company |
+| Scores | Aroma, Flavor, Aftertaste, Acidity, Body, Balance, Uniformity, Clean.Cup, Sweetness, Cupper.Points (0 to 10 each), Total.Cup.Points (out of 100) |
+| Bean quality | Moisture, Category.One.Defects, Category.Two.Defects, Quakers, Color |
+| Certification | In.Country.Partner, Certification.Body, Certification.Address, Certification.Contact, Grading.Date, Expiration |
+| Key | the unnamed first column is a row number |
 
-### 4.4 Additional Observations
+## 5. Use in the project
 
-The following observations were also identified:
-
-- The `Unnamed: 0` column appears to represent an imported row index.
-- The `Owner` and `Owner.1` columns require investigation because they appear to contain similar information.
-- The `Total.Cup.Points` column contains one record with a score of zero.
-- The altitude unit information contains 1,157 records marked as metres (m) and 182 marked as feet (ft).
-
-These observations will be examined further before deciding how the fields should be represented in the relational database.
-
-## 5. Data Handling and Preparation
-
-The original downloaded CSV files are stored in the following repository location:
-
-`data/raw/`
-
-The original files will be preserved without modification to maintain the integrity of the source data.
-
-The merged dataset will be used for the main data analysis and normalization process.
-
-Data-quality issues identified during the initial inspection will be documented before any cleaning or transformation takes place.
-
-Any derived or processed dataset will be kept separate from the original raw files.
-
-## 6. Privacy and Anonymization
-
-The dataset contains fields relating to owners, producers, farms, and companies.
-
-These fields will be reviewed to determine whether anonymization is necessary in accordance with the assignment requirements.
-
-Where anonymization is required, it will be applied to the derived dataset rather than modifying the original raw CSV files.
-
-## 7. Intended Use in the Project
-
-The dataset will support the development of the Coffee Lot Quality and Grading Tracker.
-
-It will be used to:
-
-1. Identify the main entities involved in coffee quality tracking.
-2. Identify relationships between coffee samples, producers, origins, processing methods, and quality assessments.
-3. Demonstrate normalization from Unnormalized Form (UNF) to First Normal Form (1NF), Second Normal Form (2NF), and Third Normal Form (3NF).
-4. Develop a logical Entity Relationship Diagram (ERD).
-5. Prepare a data dictionary describing the proposed database tables and attributes.
-6. Provide a foundation for the later implementation of the relational database.
-
-## 8. References
-
-1. Volpatto, D. *Coffee Quality Database from CQI*. Kaggle.  
-   https://www.kaggle.com/datasets/volpatto/coffee-quality-database-from-cqi
-
-2. Coffee Quality Institute (CQI). Original source of the collected coffee quality data.
-
-3. Open Data Commons. *Database Contents License (DbCL) v1.0*.  
-   https://opendatacommons.org/licenses/dbcl/1-0/
+The data gives the entities for the 3NF design (lot, origin, parties, assessment, scores, certification). It has no cupper, grade, draft status or Quality Manager alert; these come from Phase I and are added as extension tables. The file stops at January 2018 and holds final scores, not individual cupper scores.
