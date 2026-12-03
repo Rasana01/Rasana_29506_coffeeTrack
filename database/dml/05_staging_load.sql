@@ -10,8 +10,13 @@
 -- Source file: data/raw/merged_data_cleaned.csv (1,339 data rows, 44 columns).
 -- Every staging column is text (VARCHAR2) so that no row is rejected during the load.
 -- The rows are loaded with SQL Developer's Import Data wizard from
--- data/import/coffee_raw_for_import.csv, which is the raw file with only the header
--- line renamed so the headers match the column names below (the data rows are unchanged).
+-- data/import/coffee_raw_for_import.csv, which is the raw file with the header line renamed
+-- so the headers match the column names below. Apart from the seven cells described next,
+-- the data rows are unchanged.
+-- The wizard cannot read a quoted cell that contains a line break. Seven cells in three
+-- records (row_id 919, 961 and 1083) ended with a line break, so in the import copy each
+-- line break was replaced by the visible marker [LF]. Nothing else was changed.
+-- 06_clean.sql removes the marker and counts these cells.
 -- Cleaning, type conversion and de-duplication happen later, in 06_clean.sql.
 -- RE-RUNNABLE: the block below drops the staging table first, so re-running this script
 -- empties it. Load the file again with the wizard afterwards.
@@ -80,3 +85,6 @@ CREATE TABLE stg_coffee_raw (
 -- SELECT COUNT(*) AS staging_rows, COUNT(DISTINCT row_id) AS distinct_ids FROM stg_coffee_raw;
 -- SELECT row_id, species, country_of_origin, total_cup_points, grading_date
 -- FROM   stg_coffee_raw WHERE row_id IN ('0','1','1338');
+-- Records that carry the [LF] marker (expect 3 rows: 919, 961, 1083):
+-- SELECT row_id FROM stg_coffee_raw WHERE owner_1 LIKE '%[LF]%' OR grading_date LIKE '%[LF]%'
+--    OR expiration LIKE '%[LF]%' OR in_country_partner LIKE '%[LF]%' OR certification_body LIKE '%[LF]%';
