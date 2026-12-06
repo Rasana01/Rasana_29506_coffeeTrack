@@ -22,7 +22,9 @@ This file extends the Phase II data dictionary with Oracle data types, a justifi
 | 4 | CUPPING_ASSESSMENT |
 | 5 | ASSESSMENT_SCORE, QUALITY_ALERT |
 
-Totals: 18 tables, 70 columns, 18 primary keys, 17 foreign keys, 15 unique constraints, 13 check constraints and 49 NOT NULL constraints (112 constraints, all ENABLED and VALIDATED).
+Totals: 18 tables, 70 columns, 18 primary keys, 17 foreign keys, 15 unique constraints, 13 check constraints and 49 NOT NULL constraints (112 table constraints).
+
+**Constraint status note:** All 112 table constraints are ENABLED and VALIDATED. Oracle also reports one system-generated read-only view constraint on `VW_COFFEE_LOT_READONLY` as ENABLED and NOT VALIDATED. This is expected for the `WITH READ ONLY` view and is not one of the 112 table constraints.
 
 ## 2. Naming rules used
 
@@ -36,7 +38,7 @@ Totals: 18 tables, 70 columns, 18 primary keys, 17 foreign keys, 15 unique const
 | Index | `idx_<table>_<column>` | `idx_lot_region_id` |
 | View | `vw_<purpose>` | `vw_lot_quality_report` |
 
-Oracle limits names to 30 characters, so a few long names are shortened: `fk_assessment_*` stands for CUPPING_ASSESSMENT, `uq_process_method_name` for PROCESSING_METHOD, and `uq_cert_body_identity` covers three columns. Each primary key column is an identity column, and Oracle adds a hidden NOT NULL constraint for it; these are renamed `nn_<table>_key` so that no `SYS_C` name remains.
+Oracle limits names to 30 characters, so a few long names are shortened: `fk_assessment_*` stands for CUPPING_ASSESSMENT, `uq_process_method_name` for PROCESSING_METHOD, and `uq_cert_body_identity` covers three columns. Each primary key column is an identity column, and Oracle adds a hidden NOT NULL constraint for it; these are renamed `nn_<table>_key` so that no system-generated `SYS_C` names remain among the table constraints. The separate `WITH READ ONLY` view has one Oracle-generated system constraint, as noted above.
 
 ## 3. Tables: purpose, normalization, keys and columns
 
@@ -136,7 +138,7 @@ Oracle limits names to 30 characters, so a few long names are shortened: `fk_ass
 
 **Purpose:** Stores the anonymised producer of a lot.
 
-**Normalization:** Created to remove a repeating value (about 690 distinct producers; 24 had spelling variants that cleaning merges). One descriptive column depending on the key, so 3NF.
+**Normalization:** Created to remove a repeating value (the raw dataset contains producer-name variants; cleaning standardises case, accents and spacing, leaving 660 distinct producer records in the final table). One descriptive column depending on the key, so 3NF.
 
 **Keys:** Surrogate key; `producer_code` UNIQUE (pseudonym PRD-nnnn).
 
