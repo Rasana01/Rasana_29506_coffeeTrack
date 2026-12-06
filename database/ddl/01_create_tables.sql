@@ -125,7 +125,7 @@ CREATE TABLE lot (
   ico_number VARCHAR2(50),
   harvest_year NUMBER(4),
   number_of_bags NUMBER(6) CONSTRAINT nn_lot_number_of_bags NOT NULL,
-  bag_weight_kg NUMBER(8,2) CONSTRAINT nn_lot_bag_weight_kg NOT NULL,
+  bag_weight_kg NUMBER(8,2),
   altitude_low_m NUMBER(8,2),
   altitude_high_m NUMBER(8,2)
 ) TABLESPACE coffee_data;
@@ -163,5 +163,5 @@ CREATE TABLE quality_alert (
   review_note VARCHAR2(500)
 ) TABLESPACE coffee_data;
 
--- Check: 18 tables should exist
-SELECT COUNT(*) AS tables_created FROM user_tables;
+-- Check: the 18 design tables should exist (the STG_ staging tables and CLEAN_LOG are loading work tables)
+SELECT COUNT(*) AS tables_created FROM user_tables WHERE table_name NOT LIKE 'STG\_%' ESCAPE '\' AND table_name <> 'CLEAN_LOG';
