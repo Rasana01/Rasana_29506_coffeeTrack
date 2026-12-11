@@ -1,0 +1,43 @@
+USER is "RASANA_ADMIN"
+
+CON_NAME
+------------------------------
+WED_29506_RASANA_COFFEE_DB
+
+=== TEST 03: PACKAGE ===
+Columns: test id | type | PASS/FAIL | description | expected | actual
+(an error test expects the Oracle error NUMBER, e.g. -20004)
+--- count_alerts
+P-01   Normal   PASS  count_alerts() = all alerts | expected=[187] actual=[187]
+P-02   Normal   PASS  count_alerts(Open) | expected=[187] actual=[187]
+P-03   Edge     PASS  count_alerts(Closed) (may be 0) | expected=[0] actual=[0]
+P-04   Invalid  PASS  unknown status Bogus | expected=[-20005] actual=[-20005]
+P-05   Invalid  PASS  lower-case status is not accepted | expected=[-20005] actual=[-20005]
+--- refresh_quality_alerts (explicit cursor + BULK COLLECT + FORALL)
+refresh_quality_alerts: 2 alert(s) created.
+P-06   Normal   PASS  2 alerts were deleted: they are re-created (plus any others missing) | expected=[2] actual=[2]
+P-07   Normal   PASS  no assessment below the threshold is left without an alert | expected=[0] actual=[0]
+refresh_quality_alerts: 0 alert(s) created.
+P-08   Edge     PASS  second run has nothing to do (idempotent) | expected=[0] actual=[0]
+refresh_quality_alerts: 0 alert(s) created.
+P-09   Edge     PASS  an alert closed on purpose is not re-created | expected=[0] actual=[0]
+--- report_country_quality (RANK window function)
+Top 5 lots in Mexico
+#1  lot 23  n/a           xalapa                      87.17 pts
+#2  lot 100  Mezcla Veracruveracruz                    85 pts
+#2  lot 104  n/a           mexico                      85 pts
+#4  lot 112  n/a           coatepec                    84.92 pts
+#5  lot 141  n/a           el remudadero               84.67 pts
+P-10   Normal   PASS  report for the biggest country (Mexico) | expected=[OK] actual=[OK]
+Top 5 lots in mexico
+#1  lot 23  n/a           xalapa                      87.17 pts
+#2  lot 100  Mezcla Veracruveracruz                    85 pts
+#2  lot 104  n/a           mexico                      85 pts
+#4  lot 112  n/a           coatepec                    84.92 pts
+#5  lot 141  n/a           el remudadero               84.67 pts
+P-11   Edge     PASS  country name in lower case still works | expected=[OK] actual=[OK]
+P-12   Invalid  PASS  country Atlantis does not exist | expected=[-20008] actual=[-20008]
+P-13   Invalid  PASS  country NULL | expected=[-20008] actual=[-20008]
+--- private subprograms are hidden
+P-14   Invalid  PASS  log_msg is private: calling it from outside fails (PLS-00302) | expected=[-6550] actual=[-6550]
+--- passed: 14   failed: 0

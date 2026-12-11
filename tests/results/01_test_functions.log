@@ -1,0 +1,56 @@
+USER is "RASANA_ADMIN"
+
+CON_NAME
+------------------------------
+WED_29506_RASANA_COFFEE_DB
+
+=== TEST 01: FUNCTIONS ===
+Columns: test id | type | PASS/FAIL | description | expected | actual
+(an error test expects the Oracle error NUMBER, e.g. -20004)
+--- fn_quality_threshold
+F-01   Normal   PASS  threshold read from GRADE table | expected=[80] actual=[80]
+--- fn_get_grade_id (grade name shown)
+F-02   Normal   PASS  grade for 85.5 points | expected=[Excellent] actual=[Excellent]
+F-03   Normal   PASS  grade for 82 points | expected=[Very Good] actual=[Very Good]
+F-04   Normal   PASS  grade for 95 points | expected=[Outstanding] actual=[Outstanding]
+F-05   Normal   PASS  grade for 70 points | expected=[Below Specialty] actual=[Below Specialty]
+F-06   Edge     PASS  grade for 0 points | expected=[Below Specialty] actual=[Below Specialty]
+F-07   Edge     PASS  grade for 79.99 points | expected=[Below Specialty] actual=[Below Specialty]
+F-08   Edge     PASS  grade for 80 points | expected=[Very Good] actual=[Very Good]
+F-09   Edge     PASS  grade for 84.99 points | expected=[Very Good] actual=[Very Good]
+F-10   Edge     PASS  grade for 85 points | expected=[Excellent] actual=[Excellent]
+F-11   Edge     PASS  grade for 89.99 points | expected=[Excellent] actual=[Excellent]
+F-12   Edge     PASS  grade for 90 points | expected=[Outstanding] actual=[Outstanding]
+F-13   Edge     PASS  grade for 100 points | expected=[Outstanding] actual=[Outstanding]
+F-14   Invalid  PASS  grade for -0.01 points rejected | expected=[-20011] actual=[-20011]
+F-15   Invalid  PASS  grade for 100.01 points rejected | expected=[-20011] actual=[-20011]
+F-16   Invalid  PASS  grade for NULL points rejected | expected=[-20011] actual=[-20011]
+--- fn_total_points (the four assessments with the largest differences, README 11.4)
+F-17   Normal   PASS  sum of the scores of assessment 1230 | expected=[78.83] actual=[78.83]
+F-18   Normal   PASS  sum of the scores of assessment 626 | expected=[82.64] actual=[82.64]
+F-19   Normal   PASS  sum of the scores of assessment 962 | expected=[81.23] actual=[81.23]
+F-20   Normal   PASS  sum of the scores of assessment 1193 | expected=[79.11] actual=[79.11]
+F-21   Edge     PASS  assessment with no scores returns 0 | expected=[0] actual=[0]
+F-22   Invalid  PASS  assessment 0 does not exist | expected=[-20004] actual=[-20004]
+F-23   Invalid  PASS  assessment NULL | expected=[-20004] actual=[-20004]
+--- fn_lot_weight_kg
+F-24   Normal   PASS  weight of lot 1 = bags x bag weight | expected=[18000] actual=[18000]
+F-25   Edge     PASS  lot with unknown bag weight returns NULL | expected=[] actual=[]
+F-26   Edge     PASS  lot with 0 bags weighs 0 | expected=[0] actual=[0]
+F-27   Invalid  PASS  lot 0 does not exist | expected=[-20001] actual=[-20001]
+F-28   Invalid  PASS  lot NULL | expected=[-20001] actual=[-20001]
+--- fn_validate_scores
+F-29   Normal   PASS  ten scores of 8 | expected=[Y] actual=[Y]
+F-30   Edge     PASS  ten scores of 0 (lower boundary) | expected=[Y] actual=[Y]
+F-31   Edge     PASS  ten scores of 10 (upper boundary) | expected=[Y] actual=[Y]
+F-32   Edge     PASS  mixed 0 and 10 at the ends | expected=[Y] actual=[Y]
+F-33   Edge     PASS  last score exactly 10 | expected=[Y] actual=[Y]
+F-34   Invalid  PASS  only 9 scores | expected=[N] actual=[N]
+F-35   Invalid  PASS  11 scores | expected=[N] actual=[N]
+F-36   Invalid  PASS  empty list | expected=[N] actual=[N]
+F-37   Invalid  PASS  one score 10.01 (above maximum) | expected=[N] actual=[N]
+F-38   Invalid  PASS  one score -0.01 (below minimum) | expected=[N] actual=[N]
+F-39   Invalid  PASS  one score NULL | expected=[N] actual=[N]
+F-40   Invalid  PASS  NULL list | expected=[N] actual=[N]
+F-41   Normal   PASS  fn_validate_scores can be called from SQL | expected=[Y] actual=[Y]
+--- passed: 41   failed: 0

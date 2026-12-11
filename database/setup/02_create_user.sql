@@ -1,7 +1,7 @@
 -- ============================================================
 -- Name       : NDAGIJIMANA RASANA Bonte
 -- Student ID : 29506
--- Group      : C (group name used in PDB name: wed)
+-- Group      : D (group name used in PDB name: wed)
 -- Project    : CoffeeTrack
 -- Course     : INSY 8311 - Database Development with PL/SQL
 -- ============================================================

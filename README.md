@@ -4,7 +4,7 @@
 |---|---|
 | Student | NDAGIJIMANA RASANA Bonte |
 | Student ID | 29506 |
-| Group | C |
+| Group | D |
 | Project name | CoffeeTrack |
 | Course | INSY 8311 - Database Development with PL/SQL |
 | Database platform | Oracle Database 21c Express Edition (XE) |
@@ -251,8 +251,10 @@ Rasana_29506_coffeeTrack/
     business process/   process diagram and explanation (PDF)
     design/             erd.png, erd.dot, data_dictionary.md, normalization.md
     presentation/, proposal/, research/
+  plsql/      Phase V: packages/, functions/, procedures/, analytics/, 00_run_all.sql, 13_verify_compilation.sql, README.md
+  tests/      Phase V: 01_test_functions.sql ... 04_test_transactions.sql, results/ (logs), test_results.md
   queries/    01_joins_groupby_subqueries.sql
-  screenshots/          Phase III and Phase IV evidence (each shows the PDB name)
+  screenshots/          Phase III, IV and V evidence (each shows the PDB name)
 ```
 
 Every script starts with a comment header with the student's name, ID, group and project name.
@@ -284,11 +286,21 @@ Warning: steps 1, 3, 5 and 6 delete and rebuild data. Run them only when a rebui
 
 ## 14. Project status
 
-Completed: business process model, ERD, normalization and data dictionary, Oracle setup, 18 tables with named constraints, staging, cleaning and loading, referential actions, indexes and execution plans, three views, constraint tests and final validation.
+Completed: business process model, ERD, normalization and data dictionary, Oracle setup, 18 tables with named constraints, staging, cleaning and loading, referential actions, indexes and execution plans, three views, constraint tests and final validation. Phase V (PL/SQL development): 5 procedures, 5 functions, the package `pkg_coffee_quality`, 5 window-function analyses and 128 passing tests (section 15).
 
-Possible future work (not part of the current implementation): PL/SQL packages and procedures for automated workflows, triggers for auditing, a user application for traceability, dashboards for quality trends, and role-based access control.
+Possible future work (not part of the current implementation): triggers for auditing, a user application for traceability, dashboards for quality trends, and role-based access control.
 
-## 15. References
+## 15. Phase V - PL/SQL development
+
+The business logic of the cupping and grading process is in `plsql/`: 5 procedures (`proc_register_assessment`, `proc_correct_score`, `proc_review_alert`, `proc_ship_bags`, `proc_sync_alert`), 5 functions (`fn_quality_threshold`, `fn_get_grade_id`, `fn_total_points`, `fn_lot_weight_kg`, `fn_validate_scores`) and the package `pkg_coffee_quality` (explicit cursor, `BULK COLLECT`, `FORALL`, a private subprogram), plus 5 window-function analyses in `plsql/analytics/`. The 80-point quality threshold is read from the `GRADE` table, not hard-coded. Procedures never `COMMIT`; each protects its own work with a `SAVEPOINT` and the caller commits.
+
+- Design answers and analytics results: `plsql/README.md`
+- Tests: `tests/` - 128 tests (normal, edge, invalid): 41 functions, 60 procedures, 14 package, 13 transactions. All passed; the logs are in `tests/results/` and the table in `tests/test_results.md`. `tests/04_test_transactions.sql` proves that a failure part-way through a procedure leaves the data unchanged.
+- Evidence: `screenshots/ph5_*.png`
+
+Run order (from the repository root, as `RASANA_ADMIN` in the PDB): `@plsql/00_run_all.sql`, then `@tests/00_run_all_tests.sql`.
+
+## 16. References
 
 - Volpatto, D. (n.d.). *Coffee Quality Database from CQI* [Dataset]. Kaggle. https://www.kaggle.com/datasets/volpatto/coffee-quality-database-from-cqi
 - Oracle. (n.d.). PL/SQL triggers. In *Oracle Database PL/SQL Language Reference (Release 21)*. https://docs.oracle.com/en/database/oracle/oracle-database/21/lnpls/plsql-triggers.html

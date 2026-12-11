@@ -1,0 +1,41 @@
+USER is "RASANA_ADMIN"
+
+CON_NAME
+------------------------------
+WED_29506_RASANA_COFFEE_DB
+
+=== TEST 04: TRANSACTIONS ===
+Columns: test id | type | PASS/FAIL | description | expected | actual
+(an error test expects the Oracle error NUMBER, e.g. -20004)
+
+PART A: a failure AFTER some rows were already written must undo them all.
+A temporary trigger makes every INSERT into QUALITY_ALERT fail (ORA-20999).
+The procedures write the assessment/score rows FIRST and the alert LAST,
+so the failure happens part-way through the unit of work.
+--- A1: proc_register_assessment fails at the alert step
+before call : 1339 assessments, 13390 scores (sum 109917.82), 187 alerts
+X-01   Invalid  PASS  the call fails with the blocked-alert error | expected=[-20999] actual=[-20999]
+after call  : 1339 assessments, 13390 scores (sum 109917.82), 187 alerts
+X-02   Normal   PASS  assessment, score and alert counts are unchanged | expected=[1339 assessments, 13390 scores (sum 109917.82), 187 alerts] actual=[1339 assessments, 13390 scores (sum 109917.82), 187 alerts]
+X-03   Normal   PASS  the lot has no assessment | expected=[0] actual=[0]
+--- A2: proc_correct_score fails at the alert step
+X-04   Invalid  PASS  the correction fails with the blocked-alert error | expected=[-20999] actual=[-20999]
+X-05   Normal   PASS  score, total and grade are exactly as before | expected=[10|80|22] actual=[10|80|22]
+X-06   Normal   PASS  row counts are unchanged | expected=[1339 assessments, 13390 scores (sum 109917.82), 187 alerts] actual=[1339 assessments, 13390 scores (sum 109917.82), 187 alerts]
+--- passed: 6   failed: 0
+
+PART B: the caller controls COMMIT, ROLLBACK and SAVEPOINT (procedures never commit).
+baseline    : 1339 assessments, 13390 scores (sum 109917.82), 187 alerts
+--- B1: successful call, then ROLLBACK by the caller
+after call  : 1340 assessments, 13400 scores (sum 109996.82), 188 alerts
+X-07   Normal   PASS  before the rollback the new rows are visible | expected=[changed] actual=[changed]
+X-08   Normal   PASS  after ROLLBACK the data is back to the baseline | expected=[1339 assessments, 13390 scores (sum 109917.82), 187 alerts] actual=[1339 assessments, 13390 scores (sum 109917.82), 187 alerts]
+--- B2: successful call, then COMMIT (and clean-up)
+X-09   Normal   PASS  after COMMIT a later ROLLBACK does not remove the assessment | expected=[1] actual=[1]
+X-10   Normal   PASS  clean-up (delete lot, CASCADE) returns the data to the baseline | expected=[1339 assessments, 13390 scores (sum 109917.82), 187 alerts] actual=[1339 assessments, 13390 scores (sum 109917.82), 187
+alerts]
+--- B3: caller SAVEPOINT, rollback of the second call only
+X-11   Normal   PASS  the first assessment survived the rollback to the savepoint | expected=[1] actual=[1]
+X-12   Normal   PASS  the second lot and its assessment are gone | expected=[0] actual=[0]
+X-13   Normal   PASS  after the final ROLLBACK the data equals the baseline | expected=[1339 assessments, 13390 scores (sum 109917.82), 187 alerts] actual=[1339 assessments, 13390 scores (sum 109917.82), 187 alerts]
+--- passed: 7   failed: 0

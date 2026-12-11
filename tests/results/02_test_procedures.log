@@ -1,0 +1,74 @@
+USER is "RASANA_ADMIN"
+
+CON_NAME
+------------------------------
+WED_29506_RASANA_COFFEE_DB
+
+=== TEST 02: PROCEDURES ===
+Columns: test id | type | PASS/FAIL | description | expected | actual
+(an error test expects the Oracle error NUMBER, e.g. -20004)
+--- proc_register_assessment
+R-01   Normal   PASS  ten scores of 8.5 -> Excellent, no alert | expected=[85|Excellent|N] actual=[85|Excellent|N]
+R-02   Normal   PASS  ten score rows written | expected=[10] actual=[10]
+R-03   Normal   PASS  expiration = grading date + 12 months - 1 day | expected=[20270114] actual=[20270114]
+R-04   Normal   PASS  ten scores of 7.9 -> Below Specialty, alert raised | expected=[79|Below Specialty|Y] actual=[79|Below Specialty|Y]
+R-05   Normal   PASS  one Open alert exists for it | expected=[1] actual=[1]
+R-06   Edge     PASS  total exactly 80 -> Very Good, no alert | expected=[80|Very Good|N] actual=[80|Very Good|N]
+R-07   Edge     PASS  total 79.99 -> Below Specialty, alert | expected=[79.99|Below Specialty|Y] actual=[79.99|Below Specialty|Y]
+R-08   Edge     PASS  total 90 -> Outstanding | expected=[90|Outstanding|N] actual=[90|Outstanding|N]
+R-09   Edge     PASS  maximum 100 -> Outstanding | expected=[100|Outstanding|N] actual=[100|Outstanding|N]
+R-10   Edge     PASS  minimum 0 -> Below Specialty, alert | expected=[0|Below Specialty|Y] actual=[0|Below Specialty|Y]
+R-11   Invalid  PASS  lot 0 does not exist | expected=[-20001] actual=[-20001]
+R-12   Invalid  PASS  lot 1 already has an assessment | expected=[-20003] actual=[-20003]
+R-13   Invalid  PASS  only 9 scores | expected=[-20002] actual=[-20002]
+R-14   Invalid  PASS  a score of 10.01 | expected=[-20002] actual=[-20002]
+R-15   Invalid  PASS  a negative score | expected=[-20002] actual=[-20002]
+R-16   Invalid  PASS  NULL score list | expected=[-20002] actual=[-20002]
+R-17   Invalid  PASS  certification body 0 does not exist | expected=[-20007] actual=[-20007]
+R-18   Invalid  PASS  grading date NULL | expected=[-20008] actual=[-20008]
+R-19   Invalid  PASS  cupper 0 does not exist | expected=[-20009] actual=[-20009]
+R-20   Invalid  PASS  lot NULL | expected=[-20008] actual=[-20008]
+R-21   Invalid  PASS  rejected calls wrote nothing for the lot | expected=[0] actual=[0]
+--- proc_correct_score
+C-00   Setup    PASS  assessment of 8.5 x 10 for the correction tests | expected=[85|Excellent|N] actual=[85|Excellent|N]
+C-01   Normal   PASS  8.5 -> 7.5 (total 84, Very Good) | expected=[8.5|84|Very Good] actual=[8.5|84|Very Good]
+C-02   Edge     PASS  7.5 -> 3.5 gives exactly 80, still Very Good | expected=[7.5|80|Very Good] actual=[7.5|80|Very Good]
+C-03   Edge     PASS  3.5 -> 3.49 gives 79.99, Below Specialty | expected=[3.5|79.99|Below Specialty] actual=[3.5|79.99|Below Specialty]
+C-04   Normal   PASS  an Open alert was created by the correction | expected=[1] actual=[1]
+C-05   Normal   PASS  3.49 -> 8.5 back to 85, Excellent | expected=[3.49|85|Excellent] actual=[3.49|85|Excellent]
+C-06   Normal   PASS  the alert was closed automatically | expected=[1] actual=[1]
+C-07   Edge     PASS  same value again (no change) | expected=[8.5|85|Excellent] actual=[8.5|85|Excellent]
+C-08   Edge     PASS  lower boundary 0 (total 76.5) | expected=[8.5|76.5|Below Specialty] actual=[8.5|76.5|Below Specialty]
+C-09   Edge     PASS  upper boundary 10 (total 86.5) | expected=[0|86.5|Excellent] actual=[0|86.5|Excellent]
+C-10   Invalid  PASS  score 10.01 | expected=[-20002] actual=[-20002]
+C-11   Invalid  PASS  score -0.01 | expected=[-20002] actual=[-20002]
+C-12   Invalid  PASS  score NULL | expected=[-20002] actual=[-20002]
+C-13   Invalid  PASS  assessment 0 does not exist | expected=[-20004] actual=[-20004]
+C-14   Invalid  PASS  attribute 0 is not scored | expected=[-20008] actual=[-20008]
+C-15   Invalid  PASS  rejected corrections left the total unchanged | expected=[86.5] actual=[86.5]
+--- proc_review_alert
+A-01   Normal   PASS  Open -> Reviewed with a note | expected=[Reviewed|Y] actual=[Reviewed|Y]
+A-02   Normal   PASS  Reviewed -> Closed with a note | expected=[Closed|Y] actual=[Closed|Y]
+A-03   Invalid  PASS  Closed -> Open (backwards) | expected=[-20005] actual=[-20005]
+A-04   Invalid  PASS  Closed -> Closed (repeat) | expected=[-20005] actual=[-20005]
+A-05   Invalid  PASS  unknown status Done | expected=[-20005] actual=[-20005]
+A-06   Invalid  PASS  status NULL | expected=[-20005] actual=[-20005]
+A-07   Invalid  PASS  alert 0 does not exist | expected=[-20013] actual=[-20013]
+A-08   Invalid  PASS  closing without a note | expected=[-20008] actual=[-20008]
+A-09   Invalid  PASS  the failed attempts left the alert Open | expected=[1] actual=[1]
+A-10   Edge     PASS  Open -> Closed directly with a note | expected=[Closed|Y] actual=[Closed|Y]
+A-11   Edge     PASS  a note that fills the whole column is cut to the column length | expected=[500] actual=[500]
+--- proc_ship_bags
+S-01   Normal   PASS  ship 3 of 10 bags (180 kg) | expected=[7|180] actual=[7|180]
+S-02   Edge     PASS  ship all remaining 7 bags -> 0 left | expected=[0|420] actual=[0|420]
+S-03   Invalid  PASS  ship 1 bag from an empty lot | expected=[-20006] actual=[-20006]
+S-04   Edge     PASS  ship the minimum, 1 bag | expected=[9|60] actual=[9|60]
+S-05   Invalid  PASS  ship 10 when only 9 are left | expected=[-20006] actual=[-20006]
+S-06   Invalid  PASS  the failed shipment left the stock at 9 | expected=[9] actual=[9]
+S-07   Invalid  PASS  0 bags | expected=[-20008] actual=[-20008]
+S-08   Invalid  PASS  negative bags | expected=[-20008] actual=[-20008]
+S-09   Invalid  PASS  2.5 bags (not whole) | expected=[-20008] actual=[-20008]
+S-10   Invalid  PASS  bags NULL | expected=[-20008] actual=[-20008]
+S-11   Invalid  PASS  lot 0 does not exist | expected=[-20001] actual=[-20001]
+S-12   Edge     PASS  lot with unknown bag weight: weight is NULL | expected=[3|] actual=[3|]
+--- passed: 60   failed: 0
