@@ -1,0 +1,730 @@
+
+TKPROF: Release 21.0.0.0.0 - Development on Fri Dec 11 23:21:19 2026
+
+Copyright (c) 1982, 2021, Oracle and/or its affiliates.  All rights reserved.
+
+Trace file: C:\APP\diag\rdbms\xe\xe\trace\xe_ora_35588_TXN1_WRITE.trc
+Sort options: prsela  exeela  fchela  
+********************************************************************************
+count    = number of times OCI procedure was executed
+cpu      = cpu time in seconds executing 
+elapsed  = elapsed time in seconds executing
+disk     = number of physical reads of buffers from disk
+query    = number of buffers gotten for consistent read
+current  = number of buffers gotten in current mode (usually for update)
+rows     = number of rows processed by the fetch or execute call
+********************************************************************************
+
+SQL ID: 3f2nj8tc2wgu1 Plan Hash: 2824337599
+
+INSERT INTO AUDIT_LOG (DB_USER, OS_USER, HOST, TABLE_NAME, OPERATION, RESULT, 
+  REASON, EFFECTIVE_DATE, SIMULATED, ROWS_AFFECTED, MESSAGE) 
+VALUES
+ (SYS_CONTEXT('USERENV','SESSION_USER'), SYS_CONTEXT('USERENV','OS_USER'), 
+  SYS_CONTEXT('USERENV','HOST'), UPPER(:B6 ), UPPER(:B5 ), :B4 , :B3 , 
+  TRUNC(PKG_TEST_CLOCK.GET_DATE), PKG_TEST_CLOCK.IS_SIMULATED, :B2 , 
+  SUBSTR(:B1 , 1, 500))
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute     12      0.02       0.02          0          0        111          12
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       13      0.02       0.02          0          0        111          12
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         0          0          0  LOAD TABLE CONVENTIONAL  AUDIT_LOG (cr=4 pr=0 pw=0 time=6712 us starts=1)
+         1          1          1   SEQUENCE  ISEQ$$_76775 (cr=0 pr=0 pw=0 time=34 us starts=1)
+
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  asynch descriptor resize                        1        0.00          0.00
+  Disk file operations I/O                        1        0.00          0.00
+********************************************************************************
+
+SQL ID: 1sc1hy0x3wjwx Plan Hash: 0
+
+INSERT INTO ASSESSMENT_SCORE (ASSESSMENT_ID, ATTRIBUTE_ID, SCORE_VALUE) 
+VALUES
+ (:B3 , :B2 , :B1 )
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute     10      0.01       0.02          0          1         83          10
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       11      0.01       0.02          0          1         83          10
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         0          0          0  LOAD TABLE CONVENTIONAL  ASSESSMENT_SCORE (cr=12 pr=0 pw=0 time=4738 us starts=1)
+
+********************************************************************************
+
+SQL ID: 89htagnq0dmnu Plan Hash: 0
+
+BEGIN proc_register_assessment(:lotid,         41, DATE '2026-12-12', NULL, 
+  SYS.ODCINUMBERLIST(8,8,8,8,8,8,8,8,8,8), :aid, :tot, :gr, :al); END;
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.01       0.01          0         21          0           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.01       0.01          0         21          0           1
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109  
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  PGA memory operation                            2        0.00          0.00
+  SQL*Net message to client                       1        0.00          0.00
+  SQL*Net message from client                     1        0.00          0.00
+********************************************************************************
+
+SQL ID: cbkdum3g900ba Plan Hash: 3817877212
+
+SELECT C.CONFIG_DATE 
+FROM
+ APP_CONFIG C WHERE C.CONFIG_KEY = :B1 AND C.EXPIRES_AT > SYSTIMESTAMP
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute     48      0.00       0.01          0          0          0           0
+Fetch       48      0.00       0.00          0         96          0          48
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       97      0.00       0.01          0         96          0          48
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109     (recursive depth: 2)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  TABLE ACCESS BY INDEX ROWID APP_CONFIG (cr=2 pr=0 pw=0 time=74 us starts=1 cost=1 size=39 card=1)
+         1          1          1   INDEX UNIQUE SCAN PK_APP_CONFIG (cr=1 pr=0 pw=0 time=17 us starts=1 cost=1 size=0 card=1)(object id 76774)
+
+********************************************************************************
+
+SQL ID: ayfhjjg96k9n8 Plan Hash: 2129496303
+
+SELECT COUNT(*) 
+FROM
+ SCORE_ATTRIBUTE
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.02       0.01          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        1      0.00       0.00          0          1          0           1
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.02       0.01          0          1          0           1
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  SORT AGGREGATE (cr=1 pr=0 pw=0 time=33 us starts=1)
+        10         10         10   INDEX FULL SCAN PK_SCORE_ATTRIBUTE (cr=1 pr=0 pw=0 time=26 us starts=1 cost=1 size=0 card=10)(object id 76281)
+
+********************************************************************************
+
+SQL ID: 2wcfp3rjwpfq6 Plan Hash: 3234454283
+
+UPDATE cupping_assessment SET moisture_pct = 0.1 
+WHERE
+ assessment_id = :aid
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.01          0          2          1           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.01          0          2          1           1
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109  
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         0          0          0  UPDATE  CUPPING_ASSESSMENT (cr=2 pr=0 pw=0 time=894 us starts=1)
+         1          1          1   INDEX UNIQUE SCAN PK_CUPPING_ASSESSMENT (cr=2 pr=0 pw=0 time=17 us starts=1 cost=1 size=7 card=1)(object id 76296)
+
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  log file sync                                   1        0.00          0.00
+  SQL*Net message to client                       1        0.00          0.00
+  SQL*Net message from client                     1        0.00          0.00
+********************************************************************************
+
+SQL ID: 9yd48y8y9mkm5 Plan Hash: 3924192804
+
+INSERT INTO CUPPING_ASSESSMENT (LOT_ID, CERT_BODY_ID, GRADE_ID, CUPPER_ID, 
+  GRADING_DATE, EXPIRATION_DATE, TOTAL_CUP_POINTS) 
+VALUES
+ (:B7 , :B6 , :B5 , :B4 , :B3 , :B2 , :B1 ) RETURNING ASSESSMENT_ID INTO :O0 
+ 
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.01          0          1         17           1
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.01          0          1         17           1
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  LOAD TABLE CONVENTIONAL  CUPPING_ASSESSMENT (cr=22 pr=0 pw=0 time=33787 us starts=1)
+         1          1          1   SEQUENCE  ISEQ$$_76294 (cr=0 pr=0 pw=0 time=1155 us starts=1)
+
+********************************************************************************
+
+SQL ID: cakvppn7695bs Plan Hash: 1238674690
+
+SELECT COUNT(*) 
+FROM
+ HOLIDAYS H WHERE H.HOLIDAY_DATE = :B3 AND H.HOLIDAY_DATE BETWEEN :B2 AND :B1 
+  
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute     12      0.00       0.00          0          0          0           0
+Fetch       12      0.00       0.00          0         12          0          12
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       25      0.00       0.00          0         12          0          12
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  SORT AGGREGATE (cr=1 pr=0 pw=0 time=35 us starts=1)
+         0          0          0   FILTER  (cr=1 pr=0 pw=0 time=21 us starts=1)
+         0          0          0    INDEX UNIQUE SCAN UQ_HOLIDAY_DATE (cr=1 pr=0 pw=0 time=16 us starts=1 cost=1 size=9 card=1)(object id 76772)
+
+********************************************************************************
+
+SQL ID: fprx8udyqyuqx Plan Hash: 3122325959
+
+SELECT G.GRADE_ID 
+FROM
+ GRADE G WHERE G.MIN_TOTAL_POINTS = (SELECT MAX(G2.MIN_TOTAL_POINTS) FROM 
+  GRADE G2 WHERE G2.MIN_TOTAL_POINTS <= :B1 )
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          1          0           0
+Fetch        1      0.00       0.00          0          2          0           1
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.00          0          3          0           1
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  TABLE ACCESS BY INDEX ROWID GRADE (cr=3 pr=0 pw=0 time=45 us starts=1 cost=1 size=6 card=1)
+         1          1          1   INDEX UNIQUE SCAN UQ_GRADE_MIN_POINTS (cr=2 pr=0 pw=0 time=35 us starts=1 cost=0 size=0 card=1)(object id 76315)
+         1          1          1    SORT AGGREGATE (cr=1 pr=0 pw=0 time=26 us starts=1)
+         1          1          1     FIRST ROW  (cr=1 pr=0 pw=0 time=15 us starts=1 cost=1 size=3 card=1)
+         1          1          1      INDEX RANGE SCAN (MIN/MAX) UQ_GRADE_MIN_POINTS (cr=1 pr=0 pw=0 time=13 us starts=1 cost=1 size=3 card=1)(object id 76315)
+
+********************************************************************************
+
+SQL ID: 3jzsxmjkx419m Plan Hash: 1116288441
+
+SELECT COUNT(*) 
+FROM
+ APP_CONFIG C WHERE C.CONFIG_KEY = :B1 AND C.EXPIRES_AT > SYSTIMESTAMP
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute     12      0.00       0.00          0          0          0           0
+Fetch       12      0.00       0.00          0         24          0          12
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       25      0.00       0.00          0         24          0          12
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109     (recursive depth: 2)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  SORT AGGREGATE (cr=2 pr=0 pw=0 time=51 us starts=1)
+         1          1          1   TABLE ACCESS BY INDEX ROWID APP_CONFIG (cr=2 pr=0 pw=0 time=37 us starts=1 cost=1 size=30 card=1)
+         1          1          1    INDEX UNIQUE SCAN PK_APP_CONFIG (cr=1 pr=0 pw=0 time=13 us starts=1 cost=1 size=0 card=1)(object id 76774)
+
+********************************************************************************
+
+SQL ID: 3qpc8t6bf7492 Plan Hash: 1379863431
+
+SELECT MIN(G.MIN_TOTAL_POINTS) 
+FROM
+ GRADE G WHERE G.MIN_TOTAL_POINTS > :B1 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        1      0.00       0.00          0          1          0           1
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.00          0          1          0           1
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  SORT AGGREGATE (cr=1 pr=0 pw=0 time=66 us starts=1)
+         1          1          1   FIRST ROW  (cr=1 pr=0 pw=0 time=24 us starts=1 cost=1 size=3 card=1)
+         1          1          1    INDEX RANGE SCAN (MIN/MAX) UQ_GRADE_MIN_POINTS (cr=1 pr=0 pw=0 time=23 us starts=1 cost=1 size=3 card=1)(object id 76315)
+
+********************************************************************************
+
+SQL ID: c7q5xx53fz24z Plan Hash: 384523667
+
+SELECT CASE WHEN COUNT(*) > 0 THEN 'Y' ELSE 'N' END 
+FROM
+ QUALITY_ALERT QA WHERE QA.ASSESSMENT_ID = :B2 AND QA.STATUS = :B1 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        1      0.00       0.00          0          1          0           1
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.00          0          1          0           1
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  SORT AGGREGATE (cr=1 pr=0 pw=0 time=47 us starts=1)
+         0          0          0   TABLE ACCESS BY INDEX ROWID BATCHED QUALITY_ALERT (cr=1 pr=0 pw=0 time=23 us starts=1 cost=2 size=9 card=1)
+         0          0          0    INDEX RANGE SCAN IDX_QA_ASSESSMENT (cr=1 pr=0 pw=0 time=19 us starts=1 cost=1 size=0 card=1)(object id 76425)
+
+********************************************************************************
+
+SQL ID: 53q0q3bdt9bpm Plan Hash: 384523667
+
+SELECT COUNT(*) 
+FROM
+ QUALITY_ALERT QA WHERE QA.ASSESSMENT_ID = :B3 AND QA.STATUS IN (:B2 , :B1 )
+ 
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        1      0.00       0.00          0          1          0           1
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.00          0          1          0           1
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  SORT AGGREGATE (cr=1 pr=0 pw=0 time=37 us starts=1)
+         0          0          0   TABLE ACCESS BY INDEX ROWID BATCHED QUALITY_ALERT (cr=1 pr=0 pw=0 time=22 us starts=1 cost=2 size=9 card=1)
+         0          0          0    INDEX RANGE SCAN IDX_QA_ASSESSMENT (cr=1 pr=0 pw=0 time=19 us starts=1 cost=1 size=0 card=1)(object id 76425)
+
+********************************************************************************
+
+SQL ID: 469w081jvnyp8 Plan Hash: 517762912
+
+SELECT ATTRIBUTE_ID 
+FROM
+ SCORE_ATTRIBUTE ORDER BY ATTRIBUTE_ID
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        1      0.00       0.00          0          1          0          10
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.00          0          1          0          10
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+        10         10         10  INDEX FULL SCAN PK_SCORE_ATTRIBUTE (cr=1 pr=0 pw=0 time=22 us starts=1 cost=1 size=30 card=10)(object id 76281)
+
+********************************************************************************
+
+SQL ID: 8ggw94h7mvxd7 Plan Hash: 0
+
+COMMIT
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        0      0.00       0.00          0          0          0           0
+Execute     12      0.00       0.00          0          0         12           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       12      0.00       0.00          0          0         12           0
+
+Misses in library cache during parse: 0
+Parsing user id: 109     (recursive depth: 1)
+********************************************************************************
+
+SQL ID: 8w4v9w8j7741x Plan Hash: 122620050
+
+SELECT CA.TOTAL_CUP_POINTS 
+FROM
+ CUPPING_ASSESSMENT CA WHERE CA.ASSESSMENT_ID = :B1 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        1      0.00       0.00          0          3          0           1
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.00          0          3          0           1
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  TABLE ACCESS BY INDEX ROWID CUPPING_ASSESSMENT (cr=3 pr=0 pw=0 time=39 us starts=1 cost=2 size=8 card=1)
+         1          1          1   INDEX UNIQUE SCAN PK_CUPPING_ASSESSMENT (cr=2 pr=0 pw=0 time=26 us starts=1 cost=1 size=0 card=1)(object id 76296)
+
+********************************************************************************
+
+SQL ID: ffvxhg5qj4wan Plan Hash: 1363100556
+
+SELECT COUNT(*) 
+FROM
+ LOT WHERE LOT_ID = :B1 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        1      0.00       0.00          0          2          0           1
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.00          0          2          0           1
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  SORT AGGREGATE (cr=2 pr=0 pw=0 time=20 us starts=1)
+         1          1          1   INDEX UNIQUE SCAN PK_LOT (cr=2 pr=0 pw=0 time=12 us starts=1 cost=1 size=4 card=1)(object id 76293)
+
+********************************************************************************
+
+SQL ID: crq7ys9y8hx1v Plan Hash: 1942824184
+
+SELECT G.GRADE_NAME 
+FROM
+ GRADE G WHERE G.GRADE_ID = :B1 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        1      0.00       0.00          0          2          0           1
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.00          0          2          0           1
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  TABLE ACCESS BY INDEX ROWID GRADE (cr=2 pr=0 pw=0 time=26 us starts=1 cost=1 size=15 card=1)
+         1          1          1   INDEX UNIQUE SCAN PK_GRADE (cr=1 pr=0 pw=0 time=15 us starts=1 cost=0 size=0 card=1)(object id 76284)
+
+********************************************************************************
+
+SQL ID: 9babjv8yq8ru3 Plan Hash: 0
+
+BEGIN DBMS_OUTPUT.GET_LINES(:LINES, :NUMLINES); END;
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        4      0.00       0.00          0          0          0           0
+Execute      4      0.00       0.00          0          0          0           4
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        8      0.00       0.00          0          0          0           4
+
+Misses in library cache during parse: 0
+Optimizer mode: ALL_ROWS
+Parsing user id: 109  
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  SQL*Net message to client                       4        0.00          0.00
+  SQL*Net message from client                     4        0.00          0.00
+********************************************************************************
+
+SQL ID: 6csjzqc5s92mh Plan Hash: 2965359128
+
+SELECT COUNT(*) 
+FROM
+ CERTIFICATION_BODY WHERE CERT_BODY_ID = :B1 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        1      0.00       0.00          0          1          0           1
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.00          0          1          0           1
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  SORT AGGREGATE (cr=1 pr=0 pw=0 time=18 us starts=1)
+         1          1          1   INDEX UNIQUE SCAN PK_CERTIFICATION_BODY (cr=1 pr=0 pw=0 time=10 us starts=1 cost=0 size=3 card=1)(object id 76278)
+
+********************************************************************************
+
+SQL ID: a7qr1cjzx0phb Plan Hash: 1382698844
+
+SELECT COUNT(*) 
+FROM
+ CUPPING_ASSESSMENT WHERE LOT_ID = :B1 
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        1      0.00       0.00          0          2          0           1
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        3      0.00       0.00          0          2          0           1
+
+Misses in library cache during parse: 1
+Misses in library cache during execute: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 109     (recursive depth: 1)
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  SORT AGGREGATE (cr=2 pr=0 pw=0 time=40 us starts=1)
+         0          0          0   INDEX RANGE SCAN IDX_CA_LOT (cr=2 pr=0 pw=0 time=29 us starts=1 cost=1 size=4 card=1)(object id 76416)
+
+********************************************************************************
+
+SQL ID: 0kjg1c2g4gdcr Plan Hash: 0
+
+ALTER SESSION SET EVENTS '10046 trace name context off'
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          0          0           0
+
+Misses in library cache during parse: 0
+Parsing user id: 109  
+********************************************************************************
+
+SQL ID: 8sst43uk9rk8q Plan Hash: 0
+
+ROLLBACK
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          1         76           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          1         76           0
+
+Misses in library cache during parse: 0
+Parsing user id: 109  
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  log file sync                                   1        0.00          0.00
+  SQL*Net message to client                       1        0.00          0.00
+  SQL*Net message from client                     1        0.00          0.00
+********************************************************************************
+
+SQL ID: cqaxf4akc5xb3 Plan Hash: 0
+
+SAVEPOINT SP_REGISTER_ASSESSMENT
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          0          0           0
+
+Misses in library cache during parse: 0
+Parsing user id: 109     (recursive depth: 1)
+
+
+
+********************************************************************************
+
+OVERALL TOTALS FOR ALL NON-RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        8      0.00       0.00          0          0          0           0
+Execute      8      0.01       0.02          0         24         77           6
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       16      0.01       0.03          0         24         77           6
+
+Misses in library cache during parse: 2
+Misses in library cache during execute: 2
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  SQL*Net message to client                       8        0.00          0.00
+  SQL*Net message from client                     8        0.00          0.00
+  PGA memory operation                            4        0.00          0.00
+  log file sync                                   2        0.00          0.00
+
+
+OVERALL TOTALS FOR ALL RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse       48      0.06       0.07          0         23          0           0
+Execute    273      0.22       0.26          0          4        225          24
+Fetch      250      0.01       0.01          0        643          0        1401
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total      571      0.30       0.35          0        670        225        1425
+
+Misses in library cache during parse: 29
+Misses in library cache during execute: 30
+
+Elapsed times include waiting on following events:
+  Event waited on                             Times   Max. Wait  Total Waited
+  ----------------------------------------   Waited  ----------  ------------
+  PGA memory operation                           25        0.00          0.00
+  asynch descriptor resize                        1        0.00          0.00
+  Disk file operations I/O                        1        0.00          0.00
+
+   24  user  SQL statements in session.
+   18  internal SQL statements in session.
+   42  SQL statements in session.
+********************************************************************************
+Trace file: C:\APP\diag\rdbms\xe\xe\trace\xe_ora_35588_TXN1_WRITE.trc
+Trace file compatibility: 12.2.0.0
+Sort options: prsela  exeela  fchela  
+       1  session in tracefile.
+      24  user  SQL statements in trace file.
+      18  internal SQL statements in trace file.
+      42  SQL statements in trace file.
+      40  unique SQL statements in trace file.
+    4706  lines in trace file.
+       0  elapsed seconds in trace file.
+
+

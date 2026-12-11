@@ -1,0 +1,30 @@
+USER is "RASANA_ADMIN"
+
+CON_NAME
+------------------------------
+WED_29506_RASANA_COFFEE_DB
+
+=== TEST 03: SQL INJECTION ===
+Columns: test id | PASS/FAIL | description | expected | actual
+Lots in the table: 1339. A real lot number used as a normal search: YNC-06114
+--- A. Normal use works in both versions ---
+A-01  | PASS | Unsafe search with a normal value returns the right rows | expected: 1 | actual: 1
+A-02  | PASS | Safe search with a normal value returns the right rows | expected: 1 | actual: 1
+--- B. Attack 1: always-true condition  x' OR '1'='1 ---
+B-01  | PASS | UNSAFE version: the attack returns EVERY lot (data leak) | expected: 1339 | actual: 1339
+B-02  | PASS | SAFE version: the same text is just data, 0 lots found | expected: 0 | actual: 0
+--- C. Attack 2: UNION to read other tables  x' UNION SELECT user_id, username FROM all_users -- ---
+C-01  | PASS | UNSAFE version: the attack returns database user names (leak) | expected: Y | actual: Y
+C-02  | PASS | SAFE version: 0 rows | expected: 0 | actual: 0
+--- D. Attack 3: a second statement  x'; DROP TABLE lot; -- ---
+D-01  | PASS | UNSAFE version: Oracle refuses two statements in one call (syntax error), nothing is dropped | expected: REFUSED | actual: REFUSED
+D-02  | PASS | SAFE version: 0 rows, nothing executed | expected: 0 | actual: 0
+D-03  | PASS | The LOT table still has all its rows | expected: 1339 | actual: 1339
+--- E. Attack 4: injection through the ORDER BY column (cannot be a bind variable) ---
+E-01  | PASS | SAFE version rejects an injected sort column (whitelist) | expected: -20910 | actual: -20910
+E-02  | PASS | SAFE version rejects a sub-query as sort column | expected: -20910 | actual: -20910
+E-03  | PASS | SAFE version accepts a valid sort column | expected: 0 | actual: 0
+--- F. The dynamic SQL in the project ---
+F-01  | PASS | Production code (Phase V and VI) contains no EXECUTE IMMEDIATE | expected: 0 | actual: 0
+--------------------------------------------
+TEST 03 TOTAL: passed 13, failed 0

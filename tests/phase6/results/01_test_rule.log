@@ -1,0 +1,76 @@
+USER is "RASANA_ADMIN"
+
+CON_NAME
+------------------------------
+WED_29506_RASANA_COFFEE_DB
+
+=== TEST 01: RULE, AUDIT LOG, DAY FUNCTION ===
+Columns: test id | PASS/FAIL | description | expected | actual
+
+
+
+--- A. fn_day_status (reference day = simulated today) ---
+A-01  | PASS | Fri 11-Dec-2026 is a weekday | expected: WEEKDAY | actual: WEEKDAY
+A-02  | PASS | Mon 14-Dec-2026 is a weekday | expected: WEEKDAY | actual: WEEKDAY
+A-03  | PASS | Sat 12-Dec-2026 is allowed | expected: ALLOWED | actual: ALLOWED
+A-04  | PASS | Sun 13-Dec-2026 is allowed | expected: ALLOWED | actual: ALLOWED
+A-05  | PASS | Fri 25-Dec-2026 Christmas is a holiday (holiday wins over weekday) | expected: HOLIDAY | actual: HOLIDAY
+A-06  | PASS | Sat 02-Jan-2027 is a holiday in the UPCOMING month (next year) | expected: HOLIDAY | actual: HOLIDAY
+A-07  | PASS | Fri 01-Jan-2027 is a holiday in the upcoming month | expected: HOLIDAY | actual: HOLIDAY
+A-08  | PASS | Sat 01-May-2027 is a holiday but NOT in the window, so a normal Saturday | expected: ALLOWED | actual: ALLOWED
+A-09  | PASS | no argument = today = simulated Fri 11-Dec-2026 | expected: WEEKDAY | actual: WEEKDAY
+A-10  | PASS | fn_holiday_name of Christmas | expected: Christmas Day | actual: Christmas Day
+A-11  | PASS | fn_holiday_name of a normal day is NULL | expected: NULL | actual: NULL
+A-12  | PASS | Year end: from 31-Dec-2026 the window still reaches January 2027 (02-Jan-2027) | expected: HOLIDAY | actual: HOLIDAY
+A-13  | PASS | Year end: vw_upcoming_holidays shows the 2 holidays of January 2027 | expected: 2 | actual: 2
+A-14  | PASS | From 15-Jan-2027 the window is Jan-Feb 2027: Mon 01-Feb-2027 Heroes Day | expected: HOLIDAY | actual: HOLIDAY
+A-15  | PASS | From 15-Jan-2027 the upcoming month is February: 1 holiday | expected: 1 | actual: 1
+A-16  | PASS | From 10-Apr-2027 the window includes May: Sat 01-May-2027 is now a holiday | expected: HOLIDAY | actual: HOLIDAY
+--- B. Weekday: INSERT, UPDATE, DELETE are DENIED (Fri 11-Dec-2026) ---
+B-LOTI| PASS | INSERT on LOT on a weekday is denied (error code) | expected: -20901 | actual: -20901
+B-LOTU| PASS | UPDATE on LOT on a weekday is denied (error code) | expected: -20901 | actual: -20901
+B-LOTD| PASS | DELETE on LOT on a weekday is denied (error code) | expected: -20901 | actual: -20901
+B-CUPI| PASS | INSERT on CUPPING_ASSESSMENT on a weekday is denied (error code) | expected: -20901 | actual: -20901
+B-CUPU| PASS | UPDATE on CUPPING_ASSESSMENT on a weekday is denied (error code) | expected: -20901 | actual: -20901
+B-CUPD| PASS | DELETE on CUPPING_ASSESSMENT on a weekday is denied (error code) | expected: -20901 | actual: -20901
+B-ASSI| PASS | INSERT on ASSESSMENT_SCORE on a weekday is denied (error code) | expected: -20901 | actual: -20901
+B-ASSU| PASS | UPDATE on ASSESSMENT_SCORE on a weekday is denied (error code) | expected: -20901 | actual: -20901
+B-ASSD| PASS | DELETE on ASSESSMENT_SCORE on a weekday is denied (error code) | expected: -20901 | actual: -20901
+B-QUAI| PASS | INSERT on QUALITY_ALERT on a weekday is denied (error code) | expected: -20901 | actual: -20901
+B-QUAU| PASS | UPDATE on QUALITY_ALERT on a weekday is denied (error code) | expected: -20901 | actual: -20901
+B-QUAD| PASS | DELETE on QUALITY_ALERT on a weekday is denied (error code) | expected: -20901 | actual: -20901
+B-MSG | PASS | The error text is clear (says weekdays and the day) | expected: Y | actual: Y
+message shown to the user: ORA-20901: DENIED: DELETE on QUALITY_ALERT is not allowed on weekdays (Monday to Friday). Today is Friday 11-Dec-2026. Changes are allowed on weekends that are not public holidays.
+ORA-06512:
+at "RASANA_ADMIN.PKG_SECURITY", line 54
+ORA-06512: at "RASANA_ADMIN.TRG_QUALITY_ALERT_RULE", line 4
+ORA-04088: error during execution of trigger 'RASANA_ADMIN.TRG_QUALITY_ALERT_RULE'
+B-LOG | PASS | 12 denied attempts survive the ROLLBACK in the audit log | expected: 12 | actual: 12
+--- C. Holiday: INSERT is DENIED ---
+C-01  | PASS | INSERT on Sat 02-Jan-2027 (a holiday, not a weekday) is denied | expected: -20902 | actual: -20902
+C-02  | PASS | The message names the holiday | expected: Y | actual: Y
+message shown to the user: ORA-20902: DENIED: INSERT on LOT is not allowed on public holidays. Saturday 2-Jan-2027 is New Year (Presidential Order).
+ORA-06512: at "RASANA_ADMIN.PKG_SECURITY", line 61
+ORA-06512: at
+"RASANA_ADMIN.TRG_LOT_RULE", line 4
+ORA-04088: error during execution of trigger 'RASANA_ADMIN.TRG_LOT_RULE'
+C-03  | PASS | The denial is logged with the holiday as reason | expected: 1 | actual: 1
+C-04  | PASS | DELETE on Fri 25-Dec-2026 (holiday AND weekday): holiday message wins | expected: -20902 | actual: -20902
+--- D. Weekend that is not a holiday: changes are ALLOWED ---
+D-01  | PASS | INSERT (a new lot, then register its assessment) on Sat 12-Dec-2026 is allowed | expected: 0 | actual: 0
+D-02  | PASS | Audit: ONE allowed INSERT row for CUPPING_ASSESSMENT with rows = 1 (compound trigger) | expected: 1 | actual: 1
+D-03  | PASS | Audit: ASSESSMENT_SCORE inserts were logged as allowed (simple trigger) | expected: Y | actual: Y
+D-04  | PASS | UPDATE on Sat 12-Dec-2026 is allowed | expected: 0 | actual: 0
+D-05  | PASS | Audit: allowed UPDATE of 1 row, with the changed id in the message | expected: 1 | actual: 1
+D-06  | PASS | DELETE on Sat 12-Dec-2026 is allowed | expected: 0 | actual: 0
+D-07  | PASS | Audit: allowed DELETE of 1 row on CUPPING_ASSESSMENT | expected: 1 | actual: 1
+D-08  | PASS | All test data was rolled back (no leftover assessment) | expected: 0 | actual: 0
+--- E. The audit log itself ---
+E-01  | PASS | No audit row is missing the user name (users other than the admin are shown in script 02) | expected: 0 | actual: 0
+E-02  | PASS | Simulated dates are always flagged simulated = Y | expected: Y | actual: Y
+E-03  | PASS | UPDATE of the audit log is refused (append-only) | expected: -20950 | actual: -20950
+E-04  | PASS | DELETE from the audit log is refused (append-only) | expected: -20950 | actual: -20950
+E-05  | PASS | A test date without a value is rejected | expected: -20008 | actual: -20008
+Z-01  | PASS | Test date cleared: the simulated flag is off again | expected: N | actual: N
+--------------------------------------------
+TEST 01 TOTAL: passed 48, failed 0

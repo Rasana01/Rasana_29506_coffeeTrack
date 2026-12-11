@@ -1,0 +1,15 @@
+Name       : NDAGIJIMANA RASANA Bonte
+Student ID : 29506
+Group      : D
+Project    : CoffeeTrack
+Course     : INSY 8311 - Database Development with PL/SQL
+
+Trace 03 - Phase VI Task 5: TKPROF commands (run in Windows Command Prompt, NOT in SQL*Plus)
+From the repository root. Replace the two paths with the trace file paths printed by
+trace/01 and trace/02 (the line "Default Trace File").
+
+  tkprof "<path of the TXN1_WRITE .trc file>" trace\txn1_write_tkprof.txt sys=no sort=prsela,exeela,fchela
+  tkprof "<path of the TXN2_READ .trc file>"  trace\txn2_read_tkprof.txt  sys=no sort=prsela,exeela,fchela
+
+sys=no  : hide the database's own recursive SQL, so only the application statements remain
+sort=   : the statements that spent the most time parsing, executing and fetching come first

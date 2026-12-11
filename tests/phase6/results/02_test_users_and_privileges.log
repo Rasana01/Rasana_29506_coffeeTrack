@@ -1,0 +1,222 @@
+USER is "RASANA_ADMIN"
+
+CON_NAME
+------------------------------
+WED_29506_RASANA_COFFEE_DB
+Setup: the admin creates one temporary test lot on a simulated Saturday (removed at the end)
+
+PL/SQL procedure successfully completed.
+
+
+0 rows deleted.
+
+
+1 row created.
+
+
+Commit complete.
+
+
+
+
+
+1 row selected.
+
+
+
+
+
+1 row selected.
+
+
+=== 1. INTERN_USER (can log in, has NO privileges): every access is blocked ===
+Connected.
+USER is "INTERN_USER"
+
+CON_NAME
+------------------------------
+WED_29506_RASANA_COFFEE_DB
+Expected: ORA-00942 table or view does not exist
+SELECT COUNT(*) FROM rasana_admin.lot
+                                  *
+ERROR at line 1:
+ORA-00942: table or view does not exist
+
+
+Expected: ORA-00942
+SELECT COUNT(*) FROM rasana_admin.audit_log
+                                  *
+ERROR at line 1:
+ORA-00942: table or view does not exist
+
+
+Expected: ORA-00942 / ORA-06550 (procedure not visible)
+BEGIN rasana_admin.pkg_test_clock.set_test_date(DATE '2026-12-12'); END;
+
+      *
+ERROR at line 1:
+ORA-06550: line 1, column 7:
+PLS-00201: identifier 'RASANA_ADMIN.PKG_TEST_CLOCK' must be declared
+ORA-06550: line 1, column 7:
+PL/SQL: Statement ignored
+
+
+
+=== 2. CUPPER_USER: can read and register assessments, nothing else ===
+Connected.
+USER is "CUPPER_USER"
+
+CON_NAME
+------------------------------
+WED_29506_RASANA_COFFEE_DB
+Allowed: reading lots
+
+LOTS_VISIBLE
+------------
+        1340
+
+1 row selected.
+
+Expected: ORA-01031 insufficient privileges (no INSERT privilege on LOT)
+INSERT INTO rasana_admin.lot (region_id, species_id, number_of_bags) VALUES (1, 1, 1)
+                         *
+ERROR at line 1:
+ORA-01031: insufficient privileges
+
+
+Expected: ORA-00942 (cannot even see the audit log)
+SELECT COUNT(*) FROM rasana_admin.audit_log
+                                  *
+ERROR at line 1:
+ORA-00942: table or view does not exist
+
+
+Expected: ORA-01031/ORA-00942 (cannot read or change the holidays)
+DELETE FROM rasana_admin.holidays
+                         *
+ERROR at line 1:
+ORA-00942: table or view does not exist
+
+
+Expected: ORA-06550 / PLS-00201 (no EXECUTE on the test clock)
+BEGIN rasana_admin.pkg_test_clock.set_test_date(DATE '2026-12-12'); END;
+
+      *
+ERROR at line 1:
+ORA-06550: line 1, column 7:
+PLS-00201: identifier 'RASANA_ADMIN.PKG_TEST_CLOCK' must be declared
+ORA-06550: line 1, column 7:
+PL/SQL: Statement ignored
+
+
+
+=== 3. Admin simulates a WEEKDAY (Mon 14-Dec-2026); CUPPER_USER tries to register an assessment ===
+Connected.
+
+PL/SQL procedure successfully completed.
+
+Connected.
+USER is "CUPPER_USER"
+Expected: ORA-20901 DENIED ... not allowed on weekdays
+BEGIN rasana_admin.proc_register_assessment(      1365,         41, DATE '2026-12-14', NULL, SYS.ODCINUMBERLIST(8,8,8,8,8,8,8,8,8,8), :aid, :tot, :gr, :al); END;
+
+*
+ERROR at line 1:
+ORA-20901: DENIED: INSERT on CUPPING_ASSESSMENT is not allowed on weekdays (Monday to Friday). Today is Monday 14-Dec-2026. Changes are allowed on weekends that are not public holidays.
+ORA-06512: at "RASANA_ADMIN.PROC_REGISTER_ASSESSMENT", line 110
+ORA-06512: at "RASANA_ADMIN.PKG_SECURITY", line 54
+ORA-06512: at "RASANA_ADMIN.TRG_CUPPING_ASSESSMENT_RULE", line 13
+ORA-04088: error during execution of trigger 'RASANA_ADMIN.TRG_CUPPING_ASSESSMENT_RULE'
+ORA-06512: at "RASANA_ADMIN.PROC_REGISTER_ASSESSMENT", line 77
+ORA-06512: at line 1
+
+
+
+Rollback complete.
+
+
+=== 4. Admin simulates a WEEKEND (Sat 12-Dec-2026); CUPPER_USER registers an assessment ===
+Connected.
+
+PL/SQL procedure successfully completed.
+
+Connected.
+USER is "CUPPER_USER"
+Expected: PL/SQL procedure successfully completed (allowed on a weekend)
+
+PL/SQL procedure successfully completed.
+
+
+Rollback complete.
+
+
+=== 5. AUDITOR_USER: reads the audit log, cannot change anything ===
+Connected.
+USER is "AUDITOR_USER"
+
+CON_NAME
+------------------------------
+WED_29506_RASANA_COFFEE_DB
+Allowed: the attempts by CUPPER_USER, with the user name (summary per table, operation and result)
+
+DB_USER        TABLE_NAME           OPERATION  RESULT     ATTEMPTS DAY_USED
+-------------- -------------------- ---------- -------- ---------- ---------
+CUPPER_USER    ASSESSMENT_SCORE     INSERT     ALLOWED          40 12-DEC-26
+CUPPER_USER    CUPPING_ASSESSMENT   INSERT     ALLOWED           4 12-DEC-26
+CUPPER_USER    CUPPING_ASSESSMENT   INSERT     DENIED            4 14-DEC-26
+
+3 rows selected.
+
+Expected: ORA-01031 (read-only: cannot add rows to the audit log)
+INSERT INTO rasana_admin.audit_log (db_user, table_name, operation, result, effective_date) VALUES ('X','LOT','INSERT','ALLOWED',SYSDATE)
+                         *
+ERROR at line 1:
+ORA-01031: insufficient privileges
+
+
+Expected: ORA-01031
+DELETE FROM rasana_admin.audit_log
+                         *
+ERROR at line 1:
+ORA-01031: insufficient privileges
+
+
+Expected: ORA-06550 / PLS-00201 (no EXECUTE on the registration procedure)
+BEGIN rasana_admin.proc_register_assessment(1, 1, SYSDATE, NULL, SYS.ODCINUMBERLIST(8,8,8,8,8,8,8,8,8,8), :aid, :tot, :gr, :al); END;
+
+      *
+ERROR at line 1:
+ORA-06550: line 1, column 7:
+PLS-00201: identifier 'RASANA_ADMIN.PROC_REGISTER_ASSESSMENT' must be declared
+ORA-06550: line 1, column 7:
+PL/SQL: Statement ignored
+
+
+Connected.
+Cleanup: remove the temporary test lot (simulated Saturday), then switch the test clock off
+
+PL/SQL procedure successfully completed.
+
+
+0 rows deleted.
+
+
+0 rows deleted.
+
+
+0 rows deleted.
+
+
+1 row deleted.
+
+
+Commit complete.
+
+
+PL/SQL procedure successfully completed.
+
+USER is "RASANA_ADMIN"
+
+CON_NAME
+------------------------------
+WED_29506_RASANA_COFFEE_DB
