@@ -7,7 +7,8 @@
 -- ============================================================
 -- Script 28 - Phase VI Task 6: access control (least privilege)
 -- Run as RASANA_ADMIN in wed_29506_rasana_coffee_db.
--- LAB-ONLY PASSWORDS: simple passwords are used for the course demo. In production use a
+-- The password for the lab users is typed at the prompt (hidden) and is never stored in this file.
+-- In production use a
 -- password vault or external authentication and never store passwords in scripts.
 -- Roles carry the privileges; users only get roles. Nobody but RASANA_ADMIN gets direct
 -- table privileges, and the business writes happen through the Phase V procedures, which
@@ -16,6 +17,9 @@
 -- RE-RUNNABLE.
 
 SET SERVEROUTPUT ON
+SET DEFINE ON
+SET VERIFY OFF
+ACCEPT lab_pw CHAR PROMPT 'Choose a password for the lab users (not stored anywhere): ' HIDE
 SHOW USER
 SHOW CON_NAME
 
@@ -93,11 +97,11 @@ DECLARE
     END IF;
   END;
 BEGIN
-  mk_user('CUPPER_USER',    'CoffeeLab2026', 'ROLE_CUPPER');
-  mk_user('MANAGER_USER',   'CoffeeLab2026', 'ROLE_QUALITY_MGR');
-  mk_user('WAREHOUSE_USER', 'CoffeeLab2026', 'ROLE_WAREHOUSE');
-  mk_user('AUDITOR_USER',   'CoffeeLab2026', 'ROLE_AUDITOR');
-  mk_user('INTERN_USER',    'CoffeeLab2026', NULL);      -- can log in, nothing else
+  mk_user('CUPPER_USER',    '&lab_pw', 'ROLE_CUPPER');
+  mk_user('MANAGER_USER',   '&lab_pw', 'ROLE_QUALITY_MGR');
+  mk_user('WAREHOUSE_USER', '&lab_pw', 'ROLE_WAREHOUSE');
+  mk_user('AUDITOR_USER',   '&lab_pw', 'ROLE_AUDITOR');
+  mk_user('INTERN_USER',    '&lab_pw', NULL);      -- can log in, nothing else
 END;
 /
 

@@ -7,7 +7,7 @@
 -- ============================================================
 -- Script 01 - Phase IV Task 3: Create the tables (columns, NOT NULL, DEFAULT, PRIMARY KEY)
 -- Run as RASANA_ADMIN connected to the PDB wed_29506_rasana_coffee_db:
---   CONNECT rasana_admin/rasana@//localhost:1521/wed_29506_rasana_coffee_db
+--   CONNECT rasana_admin/<your_password>@//localhost:1521/wed_29506_rasana_coffee_db
 -- Tables are created in the COFFEE_DATA tablespace, parents before children.
 -- Foreign keys, UNIQUE and CHECK constraints are added in 02_constraints.sql.
 -- Every constraint is named (pk_, nn_); no SYS_C names.

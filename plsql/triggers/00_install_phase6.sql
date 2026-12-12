@@ -6,7 +6,7 @@
 -- Course     : INSY 8311 - Database Development with PL/SQL
 -- ============================================================
 -- Script 00 - Phase VI installer. Run from the repository root as RASANA_ADMIN:
---   sqlplus rasana_admin/rasana@localhost:1521/wed_29506_rasana_coffee_db
+--   sqlplus rasana_admin/<your_password>@localhost:1521/wed_29506_rasana_coffee_db
 --   SQL> SET FEEDBACK ON
 --   SQL> @plsql/triggers/00_install_phase6.sql
 -- Phase V (plsql/00_run_all.sql) must already be installed.

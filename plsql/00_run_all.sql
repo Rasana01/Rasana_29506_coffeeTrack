@@ -7,7 +7,7 @@
 -- ============================================================
 -- Script 00 - Phase V: install everything in the right order.
 -- Run from the repository root, connected as RASANA_ADMIN:
---   sqlplus rasana_admin/rasana@//localhost:1521/wed_29506_rasana_coffee_db
+--   sqlplus rasana_admin/<your_password>@//localhost:1521/wed_29506_rasana_coffee_db
 --   SQL> @plsql/00_run_all.sql
 -- Paths are relative to the repository root, so run it from there.
 -- Order: the spec first (constants/exceptions), then functions, then procedures,

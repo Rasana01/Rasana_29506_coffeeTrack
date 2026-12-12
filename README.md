@@ -36,8 +36,8 @@ The database was built in Oracle 21c XE with a normalized (3NF) design, named in
 The Coffee Cupping and Quality Grading process describes how cuppers retrieve a lot, score it, and record the assessment. The system checks for duplicate assessments and validates the scores. When the scores are valid it calculates the total and assigns a grade, then checks the grade against the required quality threshold. A lot that meets the threshold is saved as a final grading result; a lot that does not is referred to the Quality Manager.
 
 - Editable draw.io process diagram: [Open the original CoffeeTrack process model](https://viewer.diagrams.net/?tags=%7B%7D&lightbox=1&highlight=0000ff&edit=_blank&layers=1&nav=1&title=Coffee_Cupping_Quality_Grading_Diagram.drawio&dark=auto#R%3Cmxfile%3E%3Cdiagram%20name%3D%22Page-1%22%20id%3D%22ESy60fq7bCtZewSS65gw%22%3E7V1td6K6Fv41%2FVgX7%2BjHVtu5c1d7pmfsPXN6v9wVJVVukTgQq86vP0kgAiEgKiid0tWZSggBkr2f%2FeydnXilDxebLwFYzh%2BRA70rTXE2V%2FroStNUfaCTP7RkG5UMVDUqmAWuE1dKCsbuLxgXKnHpynVgmKmIEfKwu8wWTpHvwynOlIEgQOtstVfkZe%2B6BDOYKxhPgZcv%2FeE6eB6V9jU7Kf8XdGdzfmfVGkRnFoBXjt8knAMHrVNF%2Bt2VPgwQwtGnxWYIPdp5vF%2Bi6%2B4Lzu4eLIA%2BrnLBj%2F%2F%2BAA%2B%2Fvn9By2%2F6%2F6Cx%2Frl5ebiWtBIXhXjL%2ByBcuwsP%2BOTodjp3PecBbNGK1g4xmL7xo9sAhmT4nnhTqlD0CKhQKKR0jgL3F%2FIx8OJqpJ0Ax2OvZWuM6S34dXjBr3glJ%2BMLVNKTt0sYuAuIYTBegqnrz0i5QYpBMOW1bHIYvdk78Fbxm11plkcffUrklnye0c9D9PoKyZEyXC2XtCkiSL5D%2Fv9zBTwXb8knIusOOxNdTfo83UB8FxhguEl1aTwqXyAiDxrQZuYpwTHNWEzWiZSpuh4Xxu3wOlyX4kMQy%2Fhs13QiBuRDLAkHSIWWl4oy6ZGLSsmg7h%2FP3EjRwYDBUV2rDsq6Nu5Lram%2BNCv2pZbryyVyfcwex7wlv0pPNUhjw93fK5PUGrIz0XG2rG%2FKa6usVGyB147%2FCm2rQhl%2FklztbNvkl8jBHCzpGy02M2oiepPlwu%2FBd9YbaRGgo%2BoS4H0AE%2Bg9odDFLvLJuQnCGC1IBY%2BeuCVwMAvQyneGyEMB6yn9lf2k2rjx3Bm9FqMlRYH4aEruSWQohRakkAwhsSXwKSm6JXDmuT4c7kwKFVYQLqODV3cDnaRWBIO%2BAwJaGG4XE0TfaAZ9GFBJjx471Tx7WccNSGvRC%2FoooGJZjE5UOTKiYf1cIX7iOmRqc0MqmMsNa4afziGah2g7AQTOltnCgBrOCOV6KTCL7ncCmOl5hROQTNA%2Boynt4zQCOjkzX1Ef0SqYwpJ6Vk5v6b3G8SEdWjRDPvDuktJbJr9UiJhkJXUeEJVXJiD%2FhxhvY0QEK4yyugI3Lv479fmFNkX0LjoacUPLDrapg7QY0jIHvoKVhx%2FkmhVxo1iAgeNEdpX0qGLsJIOA%2FAyW9eNALi4B9AB237ODUvvwW%2FWBrybDWFmZnS%2BMIFfbj8NRmS1CsC3DYFmZJimUNimzAcJDFoM3BuEbNdLruYshJVy0xpqcZ4xvirnw78T8NoxNu2D1p5QNEAwNdqK8pFQrks0p8jywDN0Ja4uW0Ps%2BguCN1QeTEAdgiusATqsAOIm6EJBcUC6YJ4U3YQjDcEEEq1bsNOyemUNPO4ueaj8Ln7rKxq0RFerXCKBft39%2Bmz34%2FX%2B%2Fvf01cMfPP51HyAnSmQHUJ33zN0dGepCCUHqYYCg72qaPLoCi1iVRdNCh6GdG0axvexiy2gXI%2Bh1OUeBk8HRMSmBIZdFPA%2B4zeTz6rEUQW58LXgV5tTMir24fC72DUkiF3gSt02gqOt8ZnHTuXY877MylTx2Ts%2FF1luDw02MHhHOG0Wp88AQwAU2flUToRxq4oUE65gUlUQOhLIv2p6BtEewbLDx0MPBXBG%2FdkuhWZThPRy2sEj%2BJNUd6DmxTFWIATu72RAsSebaz4qz2e7YtCG7UpPxyK3t5nyFk%2BgEj6x9flQ5OCg3t4i%2BFLUW9nGuJadauC09QtuNdBSm6OwADbSeISTRjF4PYG%2B7IRS3kwQ1uFMys4kqjDo1A%2FKAo6iBhyimYbxzOrXwQwsiCuSHGAGtAcinFPZQyJ7JFXlgIk8noArHh6A1yCIxR85XgtFC0V6QWruNICPbJDpaqFAnJ97ub57uGY0%2BWEHtSs8Nu1xB8kg67VaPrVBZbvkzsKYk3vaTOXCr2VOZaHmd3C21szniphmBFrWOtoLWnofqMYFl%2FdY7e53T0qBlhs5o1u3o4cOE7TDt1D2wi4qtPo2uAEZ%2B9fEB8uIYcvL7ZhH8n1TZuqTp1%2B5zq1gjpRgF9R2lgpR0BFNHjVGtgX3KPrqJ21ZfEcDJNLhpVaTxMGW9DDBd1cudqmRKNjZhalR%2FrHSD%2BjoBYVU36hWqSBlZJO%2FlL%2FiIusQMwrT5eTRYuxqQDJJCZxsazT%2FdpioCZWq8GTiJXQaNTwc%2Bsgk3M9QyBN115kZI9I2o5c%2BykJeTEaCwLUK3qWnd61elVRb0a0WDagqYgpuhhNkm5LYplCqxfs5uzYEfPmnLV2xd15TbyY6b8fbTMlwg5z5D6Io%2FRHB3DryxN%2FUtK06WD%2BKfG4g%2Bd77YG2fgez6Qrisjn5scVQaTKZsdF0BPZRcPRfD2WrHhpFJhw%2BZLEHUuFXxBNNthZcTpgYpGuCAKJJc2yG2roXX9OhAw%2Fs5nPKHfkZJRJWeQ%2FUGUrJxXF%2BJJrpafqlpUZYB6orTBzxKsQsx3CRhIaOK7UxzhF2lhGOqtQzF3dHMssJJT76GMxU5wR%2F2MNtkJ604XWnARztJiswr1rTpIlJjw7ii8viY9n6%2Bcte1e4mXqrkMnqGVM%2FivKmR4gl8uE5ZPATU9MFpJIel%2F7c8VQ8J5gwZ%2Bsy789AVyXr7MwsWbVE3NZzyUj1sdVB4%2Fyiy6%2BuwjL7Z2KZ8gm%2B2rG6iw58luhAUTB8DNiU%2B73rs4Dbbsmy8h2GRJlaEhiw43TTs%2BRTV50RrKBl3VLcdi7FhX5mFW4UICPUL0nFvWRKbF4JlWghBJ10agHzGQjMRzcaUkVD4oJWVEUuwzTBOsR07kAO8FXm5ZvgvpKJ%2BhF51AkIzxGMlSQ9C2PcHwjstqn0Ju3oIe6SnutPeu4Lc8h2PU6NdOSNpn0a7cIxUzsdNN3FSY8IwSf%2B0Ev6XMuco4g4XSoEr9ZI27pAVhfIOmSK9YamJsQRqzCVHxTytarvNH%2BoLYErMVOvjkQ9%2BcRAnVGrUqXv5ljPEv0yLgnw3Bk4fp5Kvt75Y89TbWFYGSb2TFRphq0Xj12TM1Py8daa5oc8kbhDj3OsslMvSg%2FN40MJHT3s6OFJ9PBrNMvp0j%2BA%2FHNWS490Ect0ZZvrrfw18CPK6ATgFbeFKQrrTPWmIgGm2jRR5C%2F2e0G93QKsL7GsF8N67USmaMqJwcdmivLlu398O33x7D5eafeNLI60iGWatYeNujn1zz6nPoIeZMZ9lDL0I2bYs7vctGJuXRW2C69lqa1c1ySrxkqVsv2TPaO7hzs6R9PIZIywAU0dux%2FLu9v8venXqdnrH83TNi%2FraVunsi95KuLHZl8vNcXplJ6q9dUsLrSJTtn5Qe6Sp7rkqfrJV1HylIxnKREjc1oRVBH3hlWV%2FC6W9YHx0ftyt3xhWntNckkqyqVMsqWeapLlg9yZ5DjEoQxs7UibzBvJXn8tNNCcxbbqnGar6s19boQoYU6XWlpSdT%2BXFu2CpaoFDCDZ2%2BAR%2BGRoglr3vir9Aradp97UBiGGfqy28t0I9tlz%2FaKu%2Bgf4piL9XDsNlA5P5fHu4tVdvHqPy%2FQdvrtwfUX3W11fJ%2Bh54xFobEmQ2qg%2FFFqi3PWoVxe%2F6OIXxcpYtDAoq4PRDsj3HpjNWHpI9GWM9wRHSLXVshUBDdXSM8qpNxjPUI%2BOZ3Dmuo%2F%2FlH8pTtMzFRn6Y5%2BX%2F9S63qSq16Mc7m8Ti97ncebadvzJReXEr8kW6g9Oqs4n%2F4qqC9uLC9X37Cck3ks0lg3vJ3S8iyJR0RZm%2FWdnEw9f1lWLiqpXpwc10vPixCqrE6AyG5idRCdnFMW6u7mvrtT6EUp9TV6irwz2aLXkOzXMnmLT5aqqaVmaxVMMuFqaZ5b9%2BPZHB1oNuWh%2F7EBrTXtpKT3d6me30tq379tZ1yscvQdgVdy7bGjmZG6S4hfaZRe0CshnKWDAvtkvh3zayLYUOZ05Pe81QT7dtPp18xlxS0K7nHGIyUaH1ic%2FsRcvJSm1bVYoSdfMx6RbmixW284A%2F3kanf%2Fr0IQQjFb2JZMFPh45DBB9k0QkaIzhkfiotMY%2F%3C%2Fdiagram%3E%3C%2Fmxfile%3E)
-- Process diagram (PDF): [Coffee_Cupping_Quality_Grading_Diagram.pdf.pdf](docs/business%20process/Coffee_Cupping_Quality_Grading_Diagram.pdf.pdf)
-- Process explanation (PDF): [Coffee_Cupping_Quality_Grading_Explanation.pdf](docs/business%20process/Coffee_Cupping_Quality_Grading_Explanation.pdf)
+- Process diagram (PDF): [Coffee_Cupping_Quality_Grading_Diagram.pdf.pdf](docs/business_process/Coffee_Cupping_Quality_Grading_Diagram.pdf.pdf)
+- Process explanation (PDF): [Coffee_Cupping_Quality_Grading_Explanation.pdf](docs/business_process/Coffee_Cupping_Quality_Grading_Explanation.pdf)
 - The diagram was created in draw.io (diagrams.net) using BPMN notation.
 
 Phase I does not give a numeric threshold, so this project sets it at **80 points**, the industry line for specialty coffee. A lot graded "Below Specialty" (under 80 points) raises a quality alert. In the data this affects 187 of the 1,339 lots.
@@ -52,6 +52,9 @@ The data comes from the Coffee Quality Database from the Coffee Quality Institut
 | Columns | 44 in the merged file |
 | Format | CSV |
 | Content | Origin, variety, processing, producer and lot details, ten cupping scores, defects, certification |
+| Licence | Database Contents License (DbCL) v1.0 |
+| Size | about 599 KB (merged file); 36 countries, 1,311 Arabica and 28 Robusta lots |
+| Dataset card | [data/dataset_card.md](data/dataset_card.md) (source, privacy, data-quality counts) |
 | Approach | Staging, cleaning, type conversion, normalized loading |
 
 Data files:
@@ -240,70 +243,129 @@ Rasana_29506_coffeeTrack/
     raw/      arabica_data_cleaned.csv, robusta_data_cleaned.csv, merged_data_cleaned.csv
     import/   coffee_raw_for_import.csv
   database/
-    setup/    01_create_pdb.sql, 02_create_user.sql, 03_tablespaces.sql,
-              04_archive_log.sql, 05_verify.sql
+    setup/    01_create_pdb.sql ... 05_verify.sql
     ddl/      01_create_tables.sql, 02_constraints.sql, 03_indexes.sql, 04_views.sql
     dml/      05_staging_load.sql, 06_clean.sql, 07_load_tables.sql
-    tests/    08_constraint_tests.sql, 09_cascade_tests.sql, 10_validation.sql,
-              10a_validation_counts.sql, 10b_validation_orphans_constraints.sql,
-              10c_validation_business_checks.sql, and the 00_* audit scripts
+    tests/    constraint, cascade and validation tests (Phase IV)
   docs/
-    business process/   process diagram and explanation (PDF)
-    design/             erd.png, erd.dot, data_dictionary.md, normalization.md
-    presentation/, proposal/, research/
-  plsql/      Phase V: packages/, functions/, procedures/, analytics/, 00_run_all.sql, 13_verify_compilation.sql, README.md
-  tests/      Phase V: 01_test_functions.sql ... 04_test_transactions.sql, results/ (logs), test_results.md
-  queries/    01_joins_groupby_subqueries.sql
-  screenshots/          Phase III, IV and V evidence (each shows the PDB name)
+    research/research_log.md
+    proposal/
+    business_process/   process diagram and explanation (PDF)
+    design/             normalization.md, erd.png, erd.dot, data_dictionary.md
+    pipeline/           data_pipeline.png (+ build_pipeline.py that draws it)
+    presentation/       final slides (.pptx)
+    phase6_report.pdf
+  plsql/
+    procedures/, functions/, packages/, analytics/   Phase V
+    triggers/           Phase VI: holidays, audit log, triggers, security, injection-safe search
+  queries/    01_joins_groupby_subqueries.sql, 02_audit_log_queries.sql, 03_phase6_status.sql
+  tests/      Phase V tests; phase6/ (rule, users and privileges, SQL injection); results/ (logs)
+  trace/      Phase VI SQL trace and TKPROF reports
+  innovation/ Streamlit app: app.py, 00_app_views_and_grants.sql, requirements.txt, README.md, screenshots/
+  screenshots/          Evidence for every phase (each shows the PDB name)
 ```
 
 Every script starts with a comment header with the student's name, ID, group and project name.
 
 ## 13. How to run the project
 
-Prerequisites: Oracle Database 21c XE, SQL*Plus, SQL Developer (for the CSV import), and a clone of this repository. The password `rasana` is a lab-only convention; never use a weak password on a real system.
+Prerequisites: Oracle Database 21c XE, SQL*Plus, SQL Developer (for the CSV import), Python 3 for the innovation app, and a clone of this repository. Use your own password wherever the text says `<your_password>`; passwords are never stored in this repository. Run every `@path` below from the repository root unless it says otherwise.
 
-**Phase III - database setup** (as SYSDBA in the root container; run the scripts in `database/setup/` in order 01 to 05). The scripts create the PDB `wed_29506_rasana_coffee_db` (opened and state saved), the user `rasana_admin` with the DBA role, the tablespaces `coffee_data` (100M, up to 1G), `coffee_idx` (50M, up to 500M) and `coffee_temp` (50M, up to 500M), and show the archive log mode. EM Express uses HTTPS port 5506. Archive logging is a setting of the whole container database, so it cannot be enabled for a single PDB.
+**Step 1 - Phase III, create the PDB** (as SYSDBA in the root container): run `database/setup/01_create_pdb.sql`, `02_create_user.sql`, `03_tablespaces.sql`, `04_archive_log.sql`, `05_verify.sql` in this order. They create the PDB `wed_29506_rasana_coffee_db` (opened, state saved), the user `rasana_admin` (DBA role), the tablespaces `coffee_data`, `coffee_idx`, `coffee_temp`, and show the archive log mode.
 
-**Phase IV - tables, data and tests** (as `RASANA_ADMIN` inside the PDB, from the folder `database\dml`):
+**Step 2 - Phase IV, tables, data and tests** (as `RASANA_ADMIN` inside the PDB, from the folder `database\dml`):
 
 ```
-sqlplus rasana_admin/rasana@//localhost:1521/wed_29506_rasana_coffee_db
+sqlplus rasana_admin/<your_password>@//localhost:1521/wed_29506_rasana_coffee_db
 ```
 
 | Step | Command or action |
 |---|---|
-| 1 | `@..\ddl\01_create_tables.sql` (drops and recreates the 18 tables) |
-| 2 | `@..\ddl\02_constraints.sql` |
-| 3 | `@05_staging_load.sql` (creates the empty staging table) |
-| 4 | In SQL Developer: right-click `STG_COFFEE_RAW`, Import Data, choose `data/import/coffee_raw_for_import.csv` (header on, comma, double-quote enclosure, method Insert, match by name). Check: 1,339 rows |
-| 5 | `@06_clean.sql` |
-| 6 | `@07_load_tables.sql` (deletes the rows of the 18 tables and reloads them) |
-| 7 | `@..\ddl\03_indexes.sql` and `@..\ddl\04_views.sql` |
-| 8 | Tests: `@..\tests\08_constraint_tests.sql`, `09_cascade_tests.sql`, `10_validation.sql`, and `@..\..\queries\01_joins_groupby_subqueries.sql` |
+| 2.1 | `@..\ddl\01_create_tables.sql` (drops and recreates the 18 tables) |
+| 2.2 | `@..\ddl\02_constraints.sql` |
+| 2.3 | `@05_staging_load.sql` (creates the empty staging table) |
+| 2.4 | In SQL Developer: right-click `STG_COFFEE_RAW`, Import Data, choose `data/import/coffee_raw_for_import.csv` (header on, comma, double-quote enclosure, method Insert, match by name). Check: 1,339 rows |
+| 2.5 | `@06_clean.sql` |
+| 2.6 | `@07_load_tables.sql` (deletes the rows of the 18 tables and reloads them) |
+| 2.7 | `@..\ddl\03_indexes.sql` and `@..\ddl\04_views.sql` |
+| 2.8 | Tests: `@..\tests\08_constraint_tests.sql`, `09_cascade_tests.sql`, `10_validation.sql`, and `@..\..\queries\01_joins_groupby_subqueries.sql` |
 
-Warning: steps 1, 3, 5 and 6 delete and rebuild data. Run them only when a rebuild is intended.
+Warning: steps 2.1, 2.3, 2.5 and 2.6 delete and rebuild data. Once the Phase VI triggers exist, they are refused on weekdays and public holidays, so rebuild before installing Phase VI or first run `EXEC pkg_test_clock.set_test_date(DATE '2026-12-12');` (a Saturday).
+
+**Step 3 - Phase V, PL/SQL** (from the repo root, as `RASANA_ADMIN`): `@plsql/00_run_all.sql`, then `@plsql/13_verify_compilation.sql`, then the tests `@tests/00_run_all_tests.sql` (128 tests) and the analytics in `plsql/analytics/`.
+
+**Step 4 - Phase VI, triggers, security and auditing** (as `RASANA_ADMIN`): `@plsql/triggers/00_install_phase6.sql` (it reports `ALL 13 PHASE VI OBJECTS VALID`), then the tests `@tests/phase6/01_test_rule.sql` (48 tests), `@tests/phase6/02_test_users_and_privileges.sql`, `@tests/phase6/03_test_sql_injection.sql` (13 tests), the audit queries `@queries/02_audit_log_queries.sql` and `@queries/03_phase6_status.sql`, and the trace scripts in `trace/`.
+
+**Step 5 - Phase VII, innovation** (full details in [innovation/README.md](innovation/README.md)): as `RASANA_ADMIN` run `@innovation/00_app_views_and_grants.sql`; then in a terminal `pip install -r innovation/requirements.txt` and `streamlit run innovation/app.py`; log in with a database user from Phase VI and the password you set (`<your_password>`).
 
 ## 14. Project status
 
-Completed: business process model, ERD, normalization and data dictionary, Oracle setup, 18 tables with named constraints, staging, cleaning and loading, referential actions, indexes and execution plans, three views, constraint tests and final validation. Phase V (PL/SQL development): 5 procedures, 5 functions, the package `pkg_coffee_quality`, 5 window-function analyses and 128 passing tests (section 15).
-
-Possible future work (not part of the current implementation): triggers for auditing, a user application for traceability, dashboards for quality trends, and role-based access control.
+All seven phases are complete: business process model, ERD, normalization and data dictionary (I-II), Oracle setup (III), 18 tables, cleaning and loading, indexes, views and validation (IV), PL/SQL procedures, functions, the package and window-function analytics with 128 passing tests (V), triggers, auditing and security with 61 further tests and SQL traces (VI), and the Streamlit innovation, data pipeline and final presentation (VII).
 
 ## 15. Phase V - PL/SQL development
 
-The business logic of the cupping and grading process is in `plsql/`: 5 procedures (`proc_register_assessment`, `proc_correct_score`, `proc_review_alert`, `proc_ship_bags`, `proc_sync_alert`), 5 functions (`fn_quality_threshold`, `fn_get_grade_id`, `fn_total_points`, `fn_lot_weight_kg`, `fn_validate_scores`) and the package `pkg_coffee_quality` (explicit cursor, `BULK COLLECT`, `FORALL`, a private subprogram), plus 5 window-function analyses in `plsql/analytics/`. The 80-point quality threshold is read from the `GRADE` table, not hard-coded. Procedures never `COMMIT`; each protects its own work with a `SAVEPOINT` and the caller commits.
+The business logic of the cupping and grading process is in `plsql/`: 5 procedures (`proc_register_assessment`, `proc_correct_score`, `proc_review_alert`, `proc_ship_bags`, `proc_sync_alert`), 5 functions (`fn_quality_threshold`, `fn_get_grade_id`, `fn_total_points`, `fn_lot_weight_kg`, `fn_validate_scores`) and the package `pkg_coffee_quality` (explicit cursor, `BULK COLLECT`, `FORALL`), plus 5 window-function analyses (`RANK`, `LAG`, running total, `NTILE`, average over lots).
 
 - Design answers and analytics results: `plsql/README.md`
-- Tests: `tests/` - 128 tests (normal, edge, invalid): 41 functions, 60 procedures, 14 package, 13 transactions. All passed; the logs are in `tests/results/` and the table in `tests/test_results.md`. `tests/04_test_transactions.sql` proves that a failure part-way through a procedure leaves the data unchanged.
+- Tests: `tests/` - 128 tests (normal, edge, invalid); logs in `tests/results/`, table in `tests/test_results.md`. `tests/04_test_transactions.sql` proves that a failure part-way through a procedure leaves the data unchanged.
 - Evidence: `screenshots/ph5_*.png`
 
-Run order (from the repository root, as `RASANA_ADMIN` in the PDB): `@plsql/00_run_all.sql`, then `@tests/00_run_all_tests.sql`.
+## 16. Phase VI - Triggers, security and auditing
 
-## 16. References
+Summary (full report with 16 figures: [docs/phase6_report.pdf](docs/phase6_report.pdf); scripts in `plsql/triggers/`).
+
+- **Business rule:** employees may not insert, update or delete on weekdays (Monday to Friday) or on public holidays, in the current month and the next month. The `HOLIDAYS` table holds 35 Rwanda holidays for 2026 and 2027. `fn_day_status` returns ALLOWED, WEEKDAY or HOLIDAY.
+- **Triggers:** simple triggers on `LOT`, `ASSESSMENT_SCORE` and `QUALITY_ALERT`, and one compound trigger on `CUPPING_ASSESSMENT`. All call `pkg_security.enforce`. A denied action raises `ORA-20901` (weekday) or `ORA-20902` (holiday) with a clear message.
+- **Auditing:** every attempt, allowed or denied, is written to the append-only `AUDIT_LOG` (user, table, operation, result, reason, date). The log is written by an autonomous transaction, so a denied attempt stays in the log after the rollback. Deleting or changing log rows raises `ORA-20950`. If logging fails, the action is refused (`ORA-20903`, fail closed).
+- **Test clock:** `pkg_test_clock` lets only `RASANA_ADMIN` simulate a date for 60 minutes so the rule can be demonstrated on any day.
+- **Access control (least privilege):** roles `role_cupper`, `role_quality_mgr`, `role_warehouse`, `role_auditor`; users `cupper_user`, `manager_user`, `warehouse_user`, `auditor_user` and `intern_user` (no role, blocked); profile `coffee_app_profile` (failed-login limit, session and idle limits). Users get roles only; changes go through the Phase V procedures.
+- **SQL injection:** `proc_search_lots` uses a bind variable, a whitelist for the sort column and `DBMS_ASSERT`. `tests/phase6/03_test_sql_injection.sql` runs 13 attacks (for example a stacked statement and a `' OR '1'='1` filter); all are refused or return nothing extra.
+- **Tests and evidence:** 48 rule tests (all passed), privilege tests, 13 injection tests (all passed), SQL trace and TKPROF reports in `trace/`, screenshots `screenshots/ph6_*.png`.
+
+## 17. Innovation - Streamlit application on the live database
+
+A small web app (Python Streamlit and python-oracledb) that connects to the real PDB `wed_29506_rasana_coffee_db`. The user logs in with a real database user and sees only what their role allows: a quality dashboard (average score by country and harvest year, lowest lots), forms to correct a score, register an assessment and review alerts, and an audit-log page for the auditor.
+
+- **Rules stay in PL/SQL:** the app reads only through views and writes only by calling the Phase V procedures, with bind variables. On a weekday the Phase VI trigger still refuses the change, the app shows the `ORA-20901` message, and the attempt appears in `AUDIT_LOG` (screenshots 03 to 05).
+- **Change from Phase 0:** the proposal named Oracle APEX. Oracle 21c XE does not include APEX; it needs a separate APEX and ORDS installation, which was too risky for the time left. I replaced it with Streamlit, which keeps the same idea (an entry form that calls my procedure, plus a quality dashboard) and the same security rule.
+- **Tool and versions:** Python 3.14.5, Streamlit 1.68.0, python-oracledb 26.2.0 (thin mode), pandas 3.0.3, Oracle 21c XE.
+- **No secrets in the repository:** the password is typed in the login box at run time. The connection string comes from the variable `COFFEE_DSN` (default `localhost:1521/wed_29506_rasana_coffee_db`).
+- Files, run steps and screenshots: [innovation/](innovation/) ([README](innovation/README.md)).
+
+## 18. Data pipeline
+
+![Data pipeline](docs/pipeline/data_pipeline.png)
+
+The eight stages: (1) data source: the CQI dataset with link, licence and size, raw file kept in `data/raw/`; (2) quality check and design: issues counted in the dataset card, UNF to 3NF, ERD and data dictionary; (3) database: the PDB, admin user and tablespaces; (4) cleaning and loading through the staging table; (5) business logic: procedures, functions, package, cursors and window-function analyses; (6) rules, security and auditing: triggers and the audit log; (7) innovation: the Streamlit app connected to the PDB; (8) final results.
+
+## 19. Challenges and how I solved them
+
+| Challenge | How I solved it |
+|---|---|
+| The source CSV has line breaks inside quoted cells, and SQL Developer's import wizard cannot read them | Replaced seven line breaks with the marker `[LF]` in the import copy and kept the raw file unchanged |
+| Bag weights had 56 spellings, dates were text such as "April 4th, 2015", altitude had feet and metres | Cleaned in `06_clean.sql` and logged every change in `CLEAN_LOG` |
+| `@@` relative paths failed in SQL*Plus (SP2-0310) | Used paths from the repository root and a verify script |
+| A local function could not be used in SQL (PLS-00231), and nested window functions failed | Moved the function into the package and rewrote analysis 5 with a subquery |
+| All 1,339 lots already had an assessment, so the trigger tests had no lot to use | The tests create a temporary lot and remove it afterwards |
+| `INSERT ... SELECT ... RETURNING` gave ORA-00933 | Used `INSERT ... VALUES` with a subquery and `RETURNING INTO` |
+| A denied action rolled back its own audit row | Wrote the audit row in an autonomous transaction |
+| The Phase IV scripts are blocked by my own trigger on weekdays | Added the test clock so I can rebuild on a simulated weekend |
+| Python was not installed, and Streamlit showed ORA-01017 | Installed Python 3.14; the cause was an empty user name (the grey text was only a placeholder), so I added a clear message in the app |
+
+## 20. Future work
+
+- Use real public-holiday data from an official calendar instead of a loaded table.
+- Add a lot-registration form for new harvests and an export of the dashboard to PDF.
+- Add batch tracking from farm to export (traceability along the supply chain).
+- Move the app behind HTTPS and an external login system (single sign-on).
+- Add alerts by email or SMS to the Quality Manager when a lot falls below the threshold.
+
+## 21. References
 
 - Volpatto, D. (n.d.). *Coffee Quality Database from CQI* [Dataset]. Kaggle. https://www.kaggle.com/datasets/volpatto/coffee-quality-database-from-cqi
 - Oracle. (n.d.). PL/SQL triggers. In *Oracle Database PL/SQL Language Reference (Release 21)*. https://docs.oracle.com/en/database/oracle/oracle-database/21/lnpls/plsql-triggers.html
 - National Agricultural Export Development Board. (2026). Rwanda's agricultural exports surpass $1 billion, marking a historic milestone. https://www.naeb.gov.rw/1/updates/news-detail/rwandas-agricultural-exports-surpass-1-billion-marking-a-historic-milestone
 - TechnoServe. (2024, January 22). Introducing a new mobile application for monitoring coffee farming best practices. https://www.technoserve.org/blog/mobile-application-coffee-farming-best-practices/
 - Teran, E. (2024). Enhancement of coffee quality attributes by combining processing methods and varieties. *Beverages, 10*(1), Article 10. https://doi.org/10.3390/beverages10010010
+- Streamlit. (n.d.). *Streamlit documentation*. https://docs.streamlit.io/
+- Oracle. (n.d.). *python-oracledb documentation*. https://python-oracledb.readthedocs.io/

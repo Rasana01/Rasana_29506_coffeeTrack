@@ -54,7 +54,7 @@ screenshots/                             evidence (see ph5_screenshot_checklist.
 The numbers are the order to run the scripts. The package **spec** is first because the functions and procedures use its constants and exceptions; the package **body** is last because it calls `fn_quality_threshold`.
 
 ```
-sqlplus rasana_admin/rasana@//localhost:1521/wed_29506_rasana_coffee_db
+sqlplus rasana_admin/<your_password>@//localhost:1521/wed_29506_rasana_coffee_db
 SQL> @plsql/00_run_all.sql
 SQL> @tests/00_run_all_tests.sql
 ```

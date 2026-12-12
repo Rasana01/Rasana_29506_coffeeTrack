@@ -5,7 +5,7 @@ Student: NDAGIJIMANA RASANA Bonte | ID 29506 | Group D | Project: CoffeeTrack
 ## How to run (from the repository root, connected as RASANA_ADMIN in the PDB)
 
 ```
-sqlplus rasana_admin/rasana@//localhost:1521/wed_29506_rasana_coffee_db
+sqlplus rasana_admin/<your_password>@//localhost:1521/wed_29506_rasana_coffee_db
 SQL> @plsql/00_run_all.sql          -- install and compile first
 SQL> @tests/00_run_all_tests.sql    -- runs the four test scripts
 ```

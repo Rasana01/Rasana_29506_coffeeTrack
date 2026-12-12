@@ -198,7 +198,7 @@ S += [P('Question 5: Access control - who can do what, and how is it enforced?',
         '(4) <i>The test clock</i> has no EXECUTE for anybody except the owner, and it expires, so a user cannot fake the date. '
         '(5) <i>The audit log</i> cannot be changed (trigger) and the auditor can only read it. '
         '(6) A profile limits the users: 5 wrong passwords lock the account for one hour, passwords expire after 90 days, 3 sessions per user, 30 minutes idle time.'),
-      P('<b>Limits.</b> The passwords (all CoffeeLab2026) are only for this course. In a real system they would not be written in scripts. '
+      P('<b>Limits.</b> The lab users share one simple password that is typed at a hidden prompt when the script runs, so it is not written in any file. In a real system each user would have a strong password or external login. '
         'Also RASANA_ADMIN has the DBA role, so it could disable a trigger. In a real system the triggers would belong to a separate account, and unified auditing would record any change to them.')]
 S += fig('ph6_05a_users_intern.png', 'Test 02 section 1: INTERN_USER has no privileges (ORA-00942, PLS-00201).', max_w=150*mm, max_h=190*mm)
 S += fig('ph6_05b_users_cupper.png', 'Test 02 section 2: CUPPER_USER can read lots (1,340 with the temporary test lot) but cannot insert (ORA-01031), read the audit log, change holidays or set the clock.', max_w=140*mm, max_h=170*mm)

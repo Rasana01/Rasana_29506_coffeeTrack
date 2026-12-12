@@ -11,9 +11,10 @@
 -- This is a demonstration script: read each result against the comment above it.
 SET SERVEROUTPUT ON SIZE UNLIMITED
 SET FEEDBACK ON VERIFY OFF LINESIZE 200 PAGESIZE 60 TRIMSPOOL ON
-DEFINE pw = CoffeeLab2026
+SET VERIFY OFF
+ACCEPT pw CHAR PROMPT 'Password of the lab users (the one you chose in script 28): ' HIDE
 DEFINE cs = localhost:1521/wed_29506_rasana_coffee_db
-DEFINE adminpw = rasana
+ACCEPT adminpw CHAR PROMPT 'Password of RASANA_ADMIN: ' HIDE
 SPOOL tests/phase6/results/02_test_users_and_privileges.log
 SHOW USER
 SHOW CON_NAME
